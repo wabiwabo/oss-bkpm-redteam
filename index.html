@@ -8,288 +8,468 @@
 <title>Red Team Assessment &amp; Uji Penetrasi Ekosistem OSS RBA / BKPM</title>
 <style>
 :root{
-  --navy:#0b2545;--navy2:#13315c;--steel:#4a6583;--accent:#c1121f;--amber:#b26a00;
-  --green:#1b6b3a;--ink:#12161c;--muted:#5a6473;--line:#d8dee6;--bg:#f6f8fb;--card:#fff;
-  --code:#0f1b2d;--codeink:#d6e2f2;--shadow:0 1px 2px rgba(11,37,69,.06),0 8px 24px rgba(11,37,69,.06);
-  --radius:10px;--maxw:1180px;
+  --navy:#0b2545;--navy2:#17355e;--steel:#5c7a99;--ink:#14181f;--muted:#5c6675;
+  --faint:#8a94a3;--line:#d9dfe7;--line2:#e7ebf1;--bg:#f7f8fa;--card:#ffffff;
+  --thbg:#eef2f7;--crit:#c1121f;--high:#d9480f;--med:#b26a00;--low:#5c7a99;--ok:#1b6b3a;
+  --shadow:0 1px 2px rgba(11,37,69,.05),0 10px 28px rgba(11,37,69,.07);
+  --maxw:1200px;--serif:Georgia,"Times New Roman",serif;
 }
 [data-theme="dark"]{
-  --navy:#0a1526;--navy2:#16324f;--steel:#9db0c8;--accent:#ff5d6a;--amber:#ffb84d;
-  --green:#57c98a;--ink:#e7edf5;--muted:#9aa8ba;--line:#22344b;--bg:#070e18;--card:#0e1a2b;
-  --code:#050b14;--codeink:#cfe0f5;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --navy:#0a1422;--navy2:#1b3a63;--steel:#9db0c8;--ink:#e8eef6;--muted:#9aa8ba;
+  --faint:#6d7b8d;--line:#24374e;--line2:#1b2b40;--bg:#070d16;--card:#0d1826;
+  --thbg:#14233a;--crit:#ff5d6a;--high:#ff7a3d;--med:#ffb84d;--low:#9db0c8;--ok:#57c98a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--navy2)}[data-theme="dark"] a{color:#8fb3d9}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--navy2)}[data-theme="dark"] a{color:#9cc0e4}
 code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
-.top{position:sticky;top:0;z-index:50;background:rgba(11,37,69,.97);color:#fff;backdrop-filter:saturate(1.2) blur(6px);border-bottom:1px solid rgba(255,255,255,.12)}
-.top .in{max-width:var(--maxw);margin:auto;display:flex;align-items:center;gap:12px;padding:9px 18px}
-.brand{font-weight:800;letter-spacing:.02em;font-size:12.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+code{font-size:.84em;background:var(--thbg);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+/* ---------- bar atas ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(11,37,69,.97);color:#fff;backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+.top .in{max-width:var(--maxw);margin:auto;display:flex;align-items:center;gap:12px;padding:9px 20px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:10.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:#ff8b92}
 .top .sp{flex:1}
-.btn{appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:600 12px/1 inherit;padding:8px 11px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.btn{appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:650 11.5px/1 inherit;letter-spacing:.02em;padding:8px 12px;border-radius:7px;cursor:pointer;white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.16)}
-.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60}
-.wrap{max-width:var(--maxw);margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;padding:0 18px 90px}
-nav.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:22px 0 30px;font-size:13px}
-nav.toc .lab{font:700 10.5px/1 inherit;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-nav.toc a{display:block;padding:6px 10px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;border-radius:0 6px 6px 0}
-nav.toc a:hover{background:rgba(19,49,92,.07);color:var(--ink)}
-nav.toc a.on{border-left-color:var(--accent);color:var(--ink);font-weight:650;background:rgba(193,18,31,.06)}
-nav.toc a.sub{padding-left:22px;font-size:12.4px}
-main{min-width:0;padding-top:26px}
-.hero{background:linear-gradient(135deg,var(--navy) 0%,#0f2c50 55%,#153a63 100%);color:#fff;border-radius:16px;padding:30px 30px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;background:radial-gradient(circle,rgba(193,18,31,.5),transparent 62%)}
-.kick{font:800 10.5px/1 inherit;letter-spacing:.16em;text-transform:uppercase;color:#8fb3d9}
-.hero h1{font-size:clamp(26px,3.6vw,40px);line-height:1.13;margin:12px 0 10px;letter-spacing:-.02em}
-.hero p{margin:0;color:#c9d6e5;max-width:62ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{font:700 10.5px/1 inherit;letter-spacing:.06em;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
-.chip.red{background:rgba(193,18,31,.9);border-color:transparent}
-section{scroll-margin-top:64px;padding-top:26px}
-h2{font-size:clamp(19px,2.2vw,25px);line-height:1.25;margin:26px 0 8px;letter-spacing:-.01em}
-h3{font-size:16.5px;margin:22px 0 6px}
-h4{font-size:14px;margin:16px 0 4px;color:var(--navy2)}[data-theme="dark"] h4{color:#9db0c8}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--crit);width:0;z-index:60}
+/* ---------- kerangka ---------- */
+.wrap{max-width:var(--maxw);margin:auto;display:grid;grid-template-columns:252px minmax(0,1fr);gap:40px;padding:0 20px 90px}
+nav.toc{position:sticky;top:56px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;padding:26px 0 30px;font-size:12.8px}
+nav.toc .lab{font:800 10px/1 inherit;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+nav.toc a{display:block;padding:5.5px 10px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;border-radius:0 6px 6px 0}
+nav.toc a:hover{background:rgba(23,53,94,.06);color:var(--ink)}
+nav.toc a.on{border-left-color:var(--crit);color:var(--ink);font-weight:650;background:rgba(193,18,31,.05)}
+nav.toc a.sub{padding-left:24px;font-size:12.1px}
+nav.toc .no{display:inline-block;width:22px;color:var(--faint);font:800 10px/1.5 ui-monospace,monospace}
+main{min-width:0;padding-top:30px}
+/* ---------- tipografi ---------- */
+.kick{font:800 10.5px/1 inherit;letter-spacing:.2em;text-transform:uppercase;color:var(--crit)}
+section{scroll-margin-top:64px;padding-top:30px}
+h1{font-size:clamp(27px,3.4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:14px 0 10px;font-weight:800}
+h2{font-size:clamp(20px,2.3vw,26px);line-height:1.24;letter-spacing:-.012em;margin:30px 0 8px;font-weight:800}
+h2 .secno{color:var(--faint);font-weight:800;margin-right:10px;font-variant-numeric:tabular-nums}
+h3{font-size:16.5px;margin:24px 0 6px;font-weight:700}
+h4{font-size:13.5px;margin:16px 0 4px;color:var(--navy2);font-weight:700}[data-theme="dark"] h4{color:#9db0c8}
 p{margin:0 0 10px}
-.lead{font-size:16px;color:var(--muted)}
-.rule{height:1px;background:var(--line);margin:10px 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;box-shadow:var(--shadow)}
+.lead{font-size:1.13em;color:var(--muted);line-height:1.66;margin-bottom:14px}
+.small{font-size:12.5px;color:var(--muted)}
+.rule{height:1px;background:var(--line);margin:10px 0 20px}
+.caption{font:800 10px/1.4 inherit;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:14px 0 6px}
+.caption .capno{color:var(--navy2)}
+[data-theme="dark"] .caption .capno{color:#9cc0e4}
+/* ---------- sampul & halaman judul ---------- */
+.cover{background:linear-gradient(150deg,#0b2545 0%,#0e2d54 46%,#143a63 100%);color:#fff;border-radius:18px;padding:52px 54px 42px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cover:before{content:"";position:absolute;right:-90px;bottom:-140px;width:420px;height:420px;background:radial-gradient(circle,rgba(193,18,31,.42),transparent 64%)}
+.cover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.035) 27px 28px)}
+.cover>*{position:relative;z-index:1}
+.cover .doc{font:800 10.5px/1 inherit;letter-spacing:.24em;text-transform:uppercase;color:#8fb3d9}
+.cover h1{font-size:clamp(30px,4.2vw,47px);margin:22px 0 14px;color:#fff}
+.cover .sub{font-size:16px;color:#c9d6e5;max-width:56ch}
+.cover .meta{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:720px}
+.cover .meta div{border-left:1px solid rgba(255,255,255,.28);padding-left:13px}
+.cover .meta b{display:block;font:800 10px/1.3 inherit;letter-spacing:.16em;text-transform:uppercase;color:#8fb3d9;margin-bottom:4px}
+.cover .meta span{font-size:12.6px;color:#e8eef6}
+.cover .classbar{margin-top:36px;display:flex;align-items:center;gap:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:16px;font-size:11.5px;letter-spacing:.08em;color:#b9c7d8}
+.classchip{display:inline-block;background:var(--crit);color:#fff;font:800 10.5px/1 inherit;letter-spacing:.14em;padding:7px 12px;border-radius:4px;text-transform:uppercase}
+.docmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.docmeta>div{background:var(--card);padding:13px 16px}
+.docmeta b{display:block;font:800 9.8px/1.4 inherit;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.docmeta span{font-size:13.4px}
+.abstr{font-family:var(--serif);font-size:14.5px;line-height:1.75;color:var(--ink);border-left:3px solid var(--navy2);padding-left:18px;margin-top:22px}
+[data-theme="dark"] .abstr{color:#cdd8e6}
+/* ---------- komponen umum ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em}
-.stat span{font-size:12px;color:var(--muted)}
-.stat.crit b{color:var(--accent)}.stat.warn b{color:var(--amber)}.stat.ok b{color:var(--green)}
-.box{border-left:4px solid var(--navy2);background:rgba(19,49,92,.05);padding:12px 15px;border-radius:0 8px 8px 0;margin:12px 0;font-size:14px}
-.box.crit{border-left-color:var(--accent);background:rgba(193,18,31,.07)}
-.box.warn{border-left-color:var(--amber);background:rgba(178,106,0,.09)}
-.box.ok{border-left-color:var(--green);background:rgba(27,107,58,.08)}
-.box b:first-child{display:block;margin-bottom:3px}
-table{width:100%;border-collapse:collapse;font-size:13.4px;margin:10px 0 16px;background:var(--card)}
-th,td{text-align:left;vertical-align:top;padding:8px 9px;border-bottom:1px solid var(--line)}
-th{background:var(--navy);color:#fff;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
-tbody tr:nth-child(even){background:rgba(19,49,92,.035)}
-td.num{text-align:center;font-weight:700}
-.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:10px 0 16px}
-.tblwrap table{margin:0}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:180px 1fr 34px;gap:10px;align-items:center;font-size:13px}
-.track{height:9px;background:rgba(19,49,92,.1);border-radius:99px;overflow:hidden}
-.fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--amber))}
-.sev{display:inline-block;font:800 10px/1 inherit;letter-spacing:.08em;padding:5px 8px;border-radius:5px;color:#fff;white-space:nowrap}
-.s-CRITICAL{background:var(--accent)}.s-HIGH{background:#d9480f}.s-MEDIUM{background:var(--amber)}.s-LOW{background:var(--steel)}
-details.f{border:1px solid var(--line);border-left:4px solid var(--steel);border-radius:var(--radius);background:var(--card);margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
-details.f[data-sev="CRITICAL"]{border-left-color:var(--accent)}
-details.f[data-sev="HIGH"]{border-left-color:#d9480f}
-details.f[data-sev="MEDIUM"]{border-left-color:var(--amber)}
-details.f summary{cursor:pointer;list-style:none;padding:13px 15px;display:flex;gap:12px;align-items:flex-start}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--steel)}
+.kpi.crit:before{background:var(--crit)}.kpi.warn:before{background:var(--med)}.kpi.ok:before{background:var(--ok)}
+.kpi b{display:block;font-size:27px;line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.kpi.crit b{color:var(--crit)}.kpi.warn b{color:var(--med)}.kpi.ok b{color:var(--ok)}
+.kpi span{font-size:11.6px;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+.box{border-left:3.5px solid var(--navy2);background:rgba(23,53,94,.045);padding:13px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:13.8px}
+.box.crit{border-left-color:var(--crit);background:rgba(193,18,31,.06)}
+.box.warn{border-left-color:var(--med);background:rgba(178,106,0,.08)}
+.box.ok{border-left-color:var(--ok);background:rgba(27,107,58,.07)}
+.box b:first-child{display:block;margin-bottom:3px;font-size:13px;letter-spacing:.02em}
+.box .btag{display:inline-block;font:800 9.5px/1 inherit;letter-spacing:.14em;text-transform:uppercase;color:var(--crit);margin-right:8px}
+/* tabel */
+.tblwrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:4px 0 18px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:12.9px}
+th,td{text-align:left;vertical-align:top;padding:8.5px 11px;border-bottom:1px solid var(--line2)}
+th{background:var(--thbg);color:var(--ink);font-size:10.3px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:rgba(23,53,94,.025)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td .code{font-size:11.6px}
+tr.sep td{border-top:2px solid var(--line);font-weight:700;background:var(--thbg)!important}
+/* temuan */
+details.f{border:1px solid var(--line);border-left:4px solid var(--steel);border-radius:10px;background:var(--card);margin:12px 0;box-shadow:var(--shadow);overflow:hidden}
+details.f[data-sev="CRITICAL"]{border-left-color:var(--crit)}
+details.f[data-sev="HIGH"]{border-left-color:var(--high)}
+details.f[data-sev="MEDIUM"]{border-left-color:var(--med)}
+details.f summary{cursor:pointer;list-style:none;padding:13px 16px;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center}
 details.f summary::-webkit-details-marker{display:none}
-details.f summary .id{font:800 12px/1.4 ui-monospace,monospace;color:var(--muted);min-width:44px}
-details.f summary h4{margin:0;font-size:15px;color:var(--ink);flex:1;line-height:1.4}
-details.f summary .cvss{font:700 11px/1 ui-monospace,monospace;color:var(--muted);white-space:nowrap;padding-top:4px}
-details.f .body{padding:2px 15px 12px 71px}
-details.f dl{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;margin:8px 0 0;font-size:13.6px}
-details.f dt{font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+details.f summary .id{font:800 11.5px/1.4 ui-monospace,monospace;color:var(--faint);letter-spacing:.02em}
+details.f summary h4{margin:0;font-size:14.6px;color:var(--ink);line-height:1.4}
+details.f summary .meta{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.sev{display:inline-block;font:800 9.5px/1 inherit;letter-spacing:.1em;padding:5px 8px;border-radius:4px;color:#fff;text-transform:uppercase}
+.s-CRITICAL{background:var(--crit)}.s-HIGH{background:var(--high)}.s-MEDIUM{background:var(--med)}.s-LOW{background:var(--low)}
+details.f .body{padding:4px 16px 14px 80px}
+details.f dl{display:grid;grid-template-columns:104px 1fr;gap:7px 14px;margin:10px 0 0;font-size:13.3px}
+details.f dt{font-weight:800;font-size:9.8px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);padding-top:4px}
 details.f dd{margin:0}
+details.f .src{font-size:11.4px;color:var(--faint);font-style:italic;margin:8px 0 2px}
+/* timeline */
 .timeline{display:grid;gap:12px;counter-reset:ph}
-.tl{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:15px 17px 15px 58px;box-shadow:var(--shadow)}
-.tl:before{counter-increment:ph;content:"P" counter(ph);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 12px/1 inherit}
-.tl h4{margin:0 0 4px}
-.tl .tag{font:700 10px/1 inherit;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
-pre{background:var(--code);color:var(--codeink);padding:14px 16px;border-radius:8px;overflow:auto;font-size:12.4px;line-height:1.6}
-pre .c{color:#7f9ac0}
-.phase{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:12px 0;background:var(--card);box-shadow:var(--shadow)}
-.phase header{padding:10px 14px;color:#fff;font-weight:800;font-size:13.5px}
-.p0 header{background:var(--accent)}.p1 header{background:#d9480f}.p2 header{background:var(--amber)}.p3 header{background:var(--green)}
-.phase .in{padding:8px 14px}
+.tl{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px 18px 16px 62px;box-shadow:var(--shadow)}
+.tl:before{counter-increment:ph;content:"P" counter(ph);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 11.5px/1 ui-monospace,monospace}
+.tl .tag{font:800 9.5px/1 inherit;letter-spacing:.14em;color:var(--crit);text-transform:uppercase}
+.tl h4{margin:2px 0 6px;font-size:15px}
+/* alur kompromi */
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0 4px}
+.path .node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.35;box-shadow:var(--shadow);min-width:86px}
+.path .node b{display:block;font-size:12.5px}
+.path .node span{color:var(--faint);font-size:10.6px;display:block}
+.path .node.crit{border-color:var(--crit);background:rgba(193,18,31,.05)}
+.path .arrow{align-self:center;color:var(--faint);font-weight:800}
+.path .row{display:flex;flex-direction:column;gap:6px}
+/* donat */
+.donut{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.donut .leg{display:grid;gap:8px;font-size:12.6px}
+.donut .leg div{display:grid;grid-template-columns:10px auto 1fr;gap:9px;align-items:baseline}
+.donut .leg i{width:10px;height:10px;border-radius:2px;display:inline-block;align-self:center}
+.donut .leg b{margin-left:auto;font-variant-numeric:tabular-nums}
+/* fase / roadmap */
+.phase{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0;background:var(--card);box-shadow:var(--shadow)}
+.phase header{padding:11px 16px;color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.01em}
+.p0 header{background:var(--crit)}.p1 header{background:var(--high)}.p2 header{background:var(--med)}.p3 header{background:var(--ok)}
+.phase .in{padding:6px 16px}
+/* checklist */
 .chk{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:12px 0}
-.chk label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px 12px;background:var(--card);font-size:13.6px;cursor:pointer}
-.chk input{width:16px;height:16px;margin-top:2px;accent-color:var(--accent)}
-.chk input:checked + span{text-decoration:line-through;color:var(--muted)}
-.badge{display:inline-block;background:rgba(19,49,92,.09);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font:700 11px/1.5 inherit;color:var(--muted)}
-.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
-.sig div{border-top:1px solid var(--ink);padding-top:8px;font-size:12.5px;color:var(--muted)}
-.sig b{color:var(--ink);display:block;font-size:13px}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}
-.totop{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;background:var(--navy);color:#fff;border:0;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.chk label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px 13px;background:var(--card);font-size:13.4px;cursor:pointer}
+.chk input{width:15px;height:15px;margin-top:3px;accent-color:var(--crit)}
+.chk input:checked + span{text-decoration:line-through;color:var(--faint)}
+/* front matter */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 34px;box-shadow:var(--shadow);margin:0 0 22px}
+.tocdots{display:grid;gap:2px;font-size:13.4px}
+.tocdots>div{display:flex;align-items:baseline;gap:8px;border-bottom:1px dotted var(--line);padding:5.5px 0}
+.tocdots .no{font:800 10.5px/1.5 ui-monospace,monospace;color:var(--faint);min-width:26px}
+.tocdots .fill{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-3px)}
+.tocdots .pg{color:var(--faint);font-variant-numeric:tabular-nums;font-size:12px}
+.tocdots.l2{padding-left:28px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.sig div{border-top:1px solid var(--ink);padding-top:9px;font-size:12.3px;color:var(--muted)}
+.sig b{color:var(--ink);display:block;font-size:13px;margin-bottom:34px}
+/* pre/kode */
+pre{background:var(--navy);color:#d6e2f2;padding:16px 18px;border-radius:8px;overflow:auto;font-size:12.3px;line-height:1.62}
+pre .c{color:#7f9ac0}
+pre .k{color:#ffb4b9}
+/* footer & lainnya */
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:11.8px;color:var(--faint)}
+.totop{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:8px;width:42px;height:42px;display:grid;place-items:center;background:var(--navy);color:#fff;border:0;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
 .totop.show{opacity:1;pointer-events:auto}
 .hamb{display:none}
-@media(max-width:900px){
+.ph,.pf{display:none}
+@media(max-width:920px){
   .wrap{grid-template-columns:1fr;padding-top:0}
-  nav.toc{position:fixed;inset:52px 0 auto 0;max-height:70vh;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px;display:none;z-index:45}
+  nav.toc{position:fixed;inset:52px 0 auto 0;max-height:72vh;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px;display:none;z-index:45}
   nav.toc.open{display:block}
   .hamb{display:inline-block}
-  details.f .body{padding-left:15px}
-  .bar{grid-template-columns:130px 1fr 30px}
+  details.f .body{padding-left:16px}
+  .cover{padding:36px 28px 30px}
+  .cover .meta{grid-template-columns:repeat(2,1fr)}
   .sig{grid-template-columns:1fr}
+  .docmeta{grid-template-columns:1fr}
 }
+/* ---------- CETAK ---------- */
 @media print{
-  .top,nav.toc,.totop,.hamb{display:none!important}
+  @page{size:A4;margin:17mm 15mm 16mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10.4pt;line-height:1.55;color:#111}
+  .top,nav.toc,.totop,.hamb,.progress,.noprint{display:none!important}
   .wrap{display:block;max-width:none;padding:0}
-  body{background:#fff}
-  .hero{background:#0b2545!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  details.f{break-inside:avoid}
-  details.f[open] summary{border-bottom:1px solid var(--line)}
-  section{break-before:auto}
+  main{padding-top:0}
+  section{padding-top:14pt}
+  h2{break-after:avoid;page-break-after:avoid}
+  h3,h4{break-after:avoid}
+  .card,.box,table,details.f,.tl,.kpi,.phase,.docmeta,.sheet,.donut,.path,.chk,.sig,figure{break-inside:avoid;page-break-inside:avoid}
+  details.f summary{display:none}
+  details.f{border:1px solid #ccc;border-left:4px solid #999;box-shadow:none}
+  details.f .body{padding:10px 12px}
+  .cover{background:#0b2545!important;border-radius:0}
+  .sheet,.card,.kpi,.tl,.phase,.box{box-shadow:none}
+  .sep-page{break-before:page;page-break-before:always}
   a{color:#0b2545;text-decoration:none}
+  .ph{display:block;position:fixed;top:0;left:0;right:0;font-size:8pt;color:#5c6675;
+     border-bottom:.5pt solid #c8ced6;padding:3mm 15mm;background:#fff;z-index:5}
+  .pf{display:block;position:fixed;bottom:0;left:0;right:0;font-size:8pt;color:#5c6675;
+      border-top:.5pt solid #c8ced6;padding:3mm 15mm;background:#fff;z-index:5}
+  .pf .r{float:right}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style></style>
 </head>
 <body>
 <div class="progress" id="prog"></div>
+<div class="ph">RAHASIA — Red Team Assessment OSS RBA / BKPM · v1.0</div>
+<div class="pf">Dokumen RAHASIA · Distribusi terbatas · 3 Desember 2026<span class="r">No. 007/RT/2026</span></div>
 <header class="top"><div class="in">
-  <button class="btn hamb" id="hamb" aria-label="Buka daftar isi">☰</button>
-  <div class="brand">RAHASIA · Red Team / OSS BKPM</div>
+  <button class="btn hamb" id="hamb" aria-label="Buka daftar isi">&#9776;</button>
+  <div class="brand"><b>&#9632;</b> RAHASIA · OSS BKPM</div>
   <div class="sp"></div>
-  <a class="btn" href="LAPORAN-REDTEAM-BLUETEAM-OSS-BKPM.pdf" download>PDF</a>
-  <button class="btn" id="theme" aria-label="Ganti tema">◐</button>
+  <a class="btn" href="LAPORAN-REDTEAM-BLUETEAM-OSS-BKPM.pdf" download>Unduh PDF</a>
+  <button class="btn" id="theme" aria-label="Ganti tema">&#9680;</button>
   <button class="btn" id="print">Cetak</button>
 </div></header>
 
 <div class="wrap">
-<nav class="toc" id="toc"><p class="lab">Daftar isi</p><a href="#s1">1 · Ringkasan Eksekutif</a><a href="#s2">2 · Peta Risiko</a><a href="#s3">3 · Lingkup &amp; Metode</a><a href="#s4">4 · Kill Chain</a><a href="#s5">5 · Register Temuan</a><a href="#s6">6 · Strategi Blue Team</a><a href="#s6-2" class="sub">6.2 Identitas &amp; Rahasia</a><a href="#s6-3" class="sub">6.3 Segmentasi</a><a href="#s6-4" class="sub">6.4 Keamanan API</a><a href="#s6-5" class="sub">6.5 Perlindungan Data</a><a href="#s6-6" class="sub">6.6 Deteksi</a><a href="#s6-7" class="sub">6.7 Playbook IR</a><a href="#s7">7 · Peta Jalan</a><a href="#s8">8 · Tata Kelola</a><a href="#s9">9 · Validasi Ulang</a><a href="#apA">Lampiran A · Permukaan</a><a href="#apB">Lampiran B · Kredensial</a><a href="#apC">Lampiran C · ATT&amp;CK</a><a href="#apD">Lampiran D · Bukti</a><a href="#apE">Lampiran E · Glosarium</a><a href="#apF">Lampiran F · Checklist</a></nav>
+<nav class="toc" id="toc"><p class="lab">Daftar isi</p><a href="#fm"><span class="no"></span>Halaman muka</a><a href="#s1"><span class="no"></span>01 · Ringkasan Eksekutif</a><a href="#s2"><span class="no"></span>02 · Peta Risiko</a><a href="#s3"><span class="no"></span>03 · Lingkup &amp; Metode</a><a href="#s4"><span class="no"></span>04 · Kill Chain</a><a href="#s5"><span class="no"></span>05 · Register Temuan</a><a href="#s6"><span class="no"></span>06 · Strategi Blue Team</a><a href="#s6-2" class="sub"><span class="no"></span>6.2 Identitas &amp; Rahasia</a><a href="#s6-3" class="sub"><span class="no"></span>6.3 Segmentasi</a><a href="#s6-4" class="sub"><span class="no"></span>6.4 Keamanan API</a><a href="#s6-5" class="sub"><span class="no"></span>6.5 Perlindungan Data</a><a href="#s6-6" class="sub"><span class="no"></span>6.6 Deteksi &amp; Telemetri</a><a href="#s6-7" class="sub"><span class="no"></span>6.7 Playbook IR</a><a href="#s7"><span class="no"></span>07 · Peta Jalan</a><a href="#s8"><span class="no"></span>08 · Tata Kelola &amp; Metrik</a><a href="#s9"><span class="no"></span>09 · Validasi Ulang</a><a href="#apA"><span class="no"></span>Lampiran A · Permukaan</a><a href="#apB"><span class="no"></span>Lampiran B · Kredensial</a><a href="#apC"><span class="no"></span>Lampiran C · ATT&amp;CK</a><a href="#apD"><span class="no"></span>Lampiran D · Bukti</a><a href="#apE"><span class="no"></span>Lampiran E · Glosarium</a><a href="#apF"><span class="no"></span>Lampiran F · Checklist</a></nav>
 <main>
-<div class="hero">
-  <div class="kicker">Laporan penilaian keamanan · RAHASIA</div>
-  <h1>Red Team Assessment &amp;<br>Uji Penetrasi Ekosistem OSS RBA / BKPM</h1>
-  <p>Produksi (internet-facing, aplikasi, data, dan lapisan cloud). Periode 20 November – 3 Desember 2026.
-  Versi 1.0 · Distribusi terbatas.</p>
-  <div class="chips"><span class="chip red">Risiko agregat 9,1/10</span>
-  <span class="chip">22 temuan</span><span class="chip">7 kritis</span>
-  <span class="chip">Root di 4 node DB</span><span class="chip">192.767 objek terekspos</span></div>
+<section id="fm" style="padding-top:0">
+<div class="cover">
+  <div class="doc">Laporan Penilaian Keamanan &middot; No. 007/RT/2026</div>
+  <h1>Red Team Assessment &amp;<br>Uji Penetrasi Ekosistem<br>OSS RBA / BKPM</h1>
+  <p class="sub">Penilaian ofensif menyeluruh terhadap lingkungan produksi — aplikasi, data, dan lapisan
+  cloud — beserta strategi pertahanan (blue team) dan peta jalan perbaikan yang dapat dieksekusi.</p>
+  <div class="meta">
+    <div><b>Versi</b><span>1.0 (final)</span></div>
+    <div><b>Periode</b><span>20 Nov – 3 Des 2026</span></div>
+    <div><b>Target</b><span>Produksi (internet-facing)</span></div>
+    <div><b>Metode</b><span>PTES &middot; MITRE ATT&amp;CK</span></div>
+  </div>
+  <div class="classbar"><span class="classchip">RAHASIA</span>
+  <span>Distribusi terbatas &middot; Dilarang menggandakan tanpa izin tertulis &middot; Badan Koordinasi Penanaman Modal</span></div>
 </div>
 
-<section id="s1"><h2>1. Ringkasan Eksekutif</h2><div class="rule"></div>
+<div class="sheet">
+  <p class="kick">Halaman judul &middot; Abstrak</p>
+  <p class="lead" style="font-size:15px;color:var(--ink);font-weight:700;margin-bottom:12px">Ringkasan deskriptif</p>
+  <p class="abstr">Pengujian penetrasi berjenis <i>grey-box</i> selama 20 November – 3 Desember 2026 berhasil
+  menembus ekosistem OSS RBA dari permukaan publik hingga lapisan yang lazim dianggap internal: eksekusi
+  perintah pada pod Kubernetes produksi, penguasaan basis data master, pengambilalihan penuh aplikasi CMS
+  administrator, serta panen kredensial dan dokumen warga/pelaku usaha. Tidak ada kerentanan nol-hari yang
+  diperlukan; seluruh jalur dibangun dari kelemahan konfigurasi, kredensial yang tersebar, dan kombinasi
+  fitur yang saling memperkuat. Laporan ini menuturkan rantai serangan, mendaftarkan 22 temuan beserta bukti
+  dan dampaknya, lalu menurunkan strategi pertahanan, playbook respons, dan peta jalan perbaikan dalam empat
+  fase dengan pemilik dan tenggat pada setiap rekomendasi.</p>
+</div>
+
+<div class="sheet">
+  <p class="kick">Kontrol dokumen</p>
+  <div class="docmeta">
+    <div><b>Dokumen</b><span>Laporan Red Team &amp; Rekomendasi Blue Team</span></div>
+    <div><b>Klasifikasi</b><span>RAHASIA — distribusi terbatas</span></div>
+    <div><b>Versi / Tanggal</b><span>1.0 &middot; 3 Desember 2026</span></div>
+    <div><b>Periode pengujian</b><span>20 November – 3 Desember 2026</span></div>
+    <div><b>Disusun oleh</b><span>Tim Red Team Eksternal</span></div>
+    <div><b>Ditinjau oleh</b><span>Fungsi Keamanan Informasi BKPM</span></div>
+    <div><b>Disetujui oleh</b><span>Pemilik Layanan OSS</span></div>
+    <div><b>Referensi</b><span>LAPORAN-28NOV-OSS.md &middot; indeks bukti E-01&ndash;E-10</span></div>
+  </div>
+  <p class="caption"><span class="capno">Tabel 1.</span> Riwayat revisi</p><div class="tblwrap"><table><thead><tr><th>Versi</th><th>Tanggal</th><th>Perubahan</th><th>Otor</th></tr></thead><tbody><tr><td>0.1</td><td>28 Nov 2026</td><td>Draf temuan fase 1 (permukaan publik, Supabase, cloud)</td><td>Red Team</td></tr><tr><td>0.9</td><td>2 Des 2026</td><td>Penambahan rantai CMS, Aiven, Elastic, identitas node</td><td>Red Team</td></tr><tr><td>1.0</td><td>3 Des 2026</td><td>Finalisasi; rekomendasi blue team; kontrol mapping</td><td>Red Team</td></tr></tbody></table></div>
+  <p class="caption"><span class="capno">Tabel 2.</span> Skema klasifikasi dan penanganan informasi</p><div class="tblwrap"><table><thead><tr><th>Klasifikasi</th><th>Definisi</th><th>Penanganan</th></tr></thead><tbody><tr><td>RAHASIA</td><td>Informasi yang bila bocor menimbulkan dampak serius terhadap sistem, data warga, atau keamanan nasional</td><td>Akses berbasis kebutuhan; salinan diberi nomor; musnah dengan shredding</td></tr><tr><td>TERBATAS</td><td>Internal + pihak ketiga kontrak</td><td>Dilarang diteruskan keluar lingkup kontrak</td></tr><tr><td>INTERNAL</td><td>Seluruh pegawai BKPM</td><td>Tidak dipublikasikan</td></tr><tr><td>PUBLIK</td><td>Boleh dipublikasikan</td><td>Bebas dengan persetujuan pemilik</td></tr></tbody></table></div>
+  <p class="small" style="margin-top:14px"><b>Penanganan.</b> Dokumen memuat kredensial, token, dan hash.
+  Nilai rahasia pada Lampiran B dicantumkan untuk keperluan remediasi dan wajib diputar pada fase 0.
+  Distribusi, penyimpanan, dan pemusnahan mengikuti tabel klasifikasi di atas.</p>
+</div>
+
+<section id="tocsec" class="sheet" style="padding:0;border:0;box-shadow:none;background:transparent">
+  <p class="kick">Daftar isi</p>
+  <div class="tocdots"><div><span class="no">i</span><a href="#fm" style="text-decoration:none;color:var(--ink)">Halaman muka</a><span class="fill"></span><span class="pg">i</span></div><div><span class="no">01</span><a href="#s1" style="text-decoration:none;color:var(--ink)">01 · Ringkasan Eksekutif</a><span class="fill"></span><span class="pg">01</span></div><div><span class="no">02</span><a href="#s2" style="text-decoration:none;color:var(--ink)">02 · Peta Risiko per Domain</a><span class="fill"></span><span class="pg">02</span></div><div><span class="no">03</span><a href="#s3" style="text-decoration:none;color:var(--ink)">03 · Ruang Lingkup, Aturan Main & Metodologi</a><span class="fill"></span><span class="pg">03</span></div><div><span class="no">04</span><a href="#s4" style="text-decoration:none;color:var(--ink)">04 · Narasi Serangan (Kill Chain)</a><span class="fill"></span><span class="pg">04</span></div><div><span class="no">05</span><a href="#s5" style="text-decoration:none;color:var(--ink)">05 · Register Temuan</a><span class="fill"></span><span class="pg">05</span></div><div><span class="no">06</span><a href="#s6" style="text-decoration:none;color:var(--ink)">06 · Strategi Pertahanan (Blue Team)</a><span class="fill"></span><span class="pg">06</span></div><div class="l2"><span class="no">&nbsp;</span><a href="#s6-2" style="text-decoration:none;color:var(--ink)">6.2 Identitas, Akses, dan Rahasia</a><span class="fill"></span><span class="pg">6.2</span></div><div class="l2"><span class="no">&nbsp;</span><a href="#s6-3" style="text-decoration:none;color:var(--ink)">6.3 Segmentasi Jaringan dan Klaster</a><span class="fill"></span><span class="pg">6.3</span></div><div class="l2"><span class="no">&nbsp;</span><a href="#s6-4" style="text-decoration:none;color:var(--ink)">6.4 Keamanan Aplikasi dan API</a><span class="fill"></span><span class="pg">6.4</span></div><div class="l2"><span class="no">&nbsp;</span><a href="#s6-5" style="text-decoration:none;color:var(--ink)">6.5 Perlindungan Data dan Kriptografi</a><span class="fill"></span><span class="pg">6.5</span></div><div class="l2"><span class="no">&nbsp;</span><a href="#s6-6" style="text-decoration:none;color:var(--ink)">6.6 Deteksi dan Telemetri</a><span class="fill"></span><span class="pg">6.6</span></div><div class="l2"><span class="no">&nbsp;</span><a href="#s6-7" style="text-decoration:none;color:var(--ink)">6.7 Playbook Respons Insiden</a><span class="fill"></span><span class="pg">6.7</span></div><div><span class="no">07</span><a href="#s7" style="text-decoration:none;color:var(--ink)">07 · Peta Jalan Perbaikan</a><span class="fill"></span><span class="pg">07</span></div><div><span class="no">08</span><a href="#s8" style="text-decoration:none;color:var(--ink)">08 · Tata Kelola, Metrik & Sumber Daya</a><span class="fill"></span><span class="pg">08</span></div><div><span class="no">09</span><a href="#s9" style="text-decoration:none;color:var(--ink)">09 · Validasi Ulang (Purple Team)</a><span class="fill"></span><span class="pg">09</span></div><div><span class="no">A</span><a href="#apA" style="text-decoration:none;color:var(--ink)">Lampiran A · Inventaris Permukaan Uji</a><span class="fill"></span><span class="pg">A</span></div><div><span class="no">B</span><a href="#apB" style="text-decoration:none;color:var(--ink)">Lampiran B · Kredensial dan Rahasia Terdampak</a><span class="fill"></span><span class="pg">B</span></div><div><span class="no">C</span><a href="#apC" style="text-decoration:none;color:var(--ink)">Lampiran C · Pemetaan MITRE ATT&CK</a><span class="fill"></span><span class="pg">C</span></div><div><span class="no">D</span><a href="#apD" style="text-decoration:none;color:var(--ink)">Lampiran D · Indeks Bukti</a><span class="fill"></span><span class="pg">D</span></div><div><span class="no">E</span><a href="#apE" style="text-decoration:none;color:var(--ink)">Lampiran E · Glosarium</a><span class="fill"></span><span class="pg">E</span></div><div><span class="no">F</span><a href="#apF" style="text-decoration:none;color:var(--ink)">Lampiran F · Checklist 72 Jam</a><span class="fill"></span><span class="pg">F</span></div></div>
+  <p class="caption" style="margin-top:26px">Daftar gambar dan tabel</p>
+  <div class="tocdots l2">
+    <div><span class="no">G1</span><span>Distribusi temuan menurut keparahan</span><span class="fill"></span><span class="pg">Gambar 1</span></div>
+    <div><span class="no">G2</span><span>Alur kompromi end-to-end</span><span class="fill"></span><span class="pg">Gambar 2</span></div>
+    <div><span class="no">T1</span><span>Kredensial dan rahasia terdampak (Lampiran B)</span><span class="fill"></span><span class="pg">Tabel 17</span></div>
+    <div><span class="no">T2</span><span>Register rekomendasi terpadu (Bab 6)</span><span class="fill"></span><span class="pg">Tabel 12</span></div>
+  </div>
+</section>
+
+<section id="s1" class="sep-page">
+<p class="kick">Bab 01 &middot; Untuk pengambil keputusan</p>
+<h1><span class="secno">01</span>Ringkasan Eksekutif</h1>
+<div class="rule"></div>
 <p class="lead">Pengujian menembus ekosistem OSS RBA dari sisi publik hingga lapisan yang biasanya dianggap
 internal: eksekusi perintah pada pod Kubernetes produksi, penguasaan basis data master, pengambilalihan penuh
 aplikasi CMS administrator, serta panen kredensial dan dokumen warga/pelaku usaha. Tidak ada kerentanan
-nol-hari; seluruh jalur dibangun dari kelemahan konfigurasi, kredensial yang tersebar, dan kombinasi fitur
-yang saling memperkuat.</p>
-<div class="grid g4">
-  <div class="stat crit"><b>9,1</b><span>Risiko agregat (dari 10)</span></div>
-  <div class="stat warn"><b>1,6/5</b><span>Kematangan pertahanan</span></div>
-  <div class="stat warn"><b>1,5/5</b><span>Kesiapan respons insiden</span></div>
-  <div class="stat crit"><b>1,4/5</b><span>Higiene kredensial</span></div>
+nol-hari; seluruh jalur dibangun dari <i>kelemahan konfigurasi</i>, kredensial yang tersebar, dan kombinasi
+fitur yang saling memperkuat.</p>
+
+<div class="kpis">
+  <div class="kpi crit"><b>9,1<span style="font-size:15px;color:var(--faint)">/10</span></b><span>Risiko agregat lingkungan</span></div>
+  <div class="kpi crit"><b>22</b><span>Temuan: 7 kritis, 7 tinggi</span></div>
+  <div class="kpi crit"><b>4</b><span>Node DB dengan akses root OS</span></div>
+  <div class="kpi warn"><b>192.767</b><span>Objek storage terekspos anonim (±235 GB)</span></div>
+  <div class="kpi warn"><b>2.905 + 112</b><span>Akun Supabase + pengguna CMS terdampak</span></div>
+  <div class="kpi warn"><b>1,6<span style="font-size:15px;color:var(--faint)">/5</span></b><span>Kematangan pertahanan (as-is)</span></div>
+  <div class="kpi ok"><b>72 jam</b><span>Jendela remediasi fase 0</span></div>
 </div>
-<h3>Temuan paling material</h3>
-<div class="grid g2">
-  <div class="card"><b>RCE PostgreSQL produksi lewat RPC publik.</b><p>Fungsi <code>exec_cmd</code> pada PostgREST mengeksekusi perintah shell di pod; berujung pada akses <code>supabase_admin</code>, 2.905 akun autentikasi, dan kunci pgsodium.</p></div>
-  <div class="card"><b>Pengambilalihan CMS administrator.</b><p>JWT secret dapat dipalsukan dan hash password memakai HMAC-SHA512 dengan SECRET_KEY; 324 endpoint admin terpetakan. Satu kredensial admin berhasil di-crack.</p></div>
-  <div class="card"><b>Root di seluruh tier basis data.</b><p>Kredensial superuser memberi baca/tulis semua skema; eskalasi lokal (PWNKIT) menghasilkan root pada empat node DB.</p></div>
-  <div class="card"><b>Data warga terekspos anonim.</b><p>Bucket <code>cloud-storage-oss</code> dapat di-list dan dibaca tanpa autentikasi: 192.767 objek (±235 GB), termasuk berkas yang "sudah dihapus" dan NIK.</p></div>
+<p class="small" style="margin-top:8px">Seluruh angka bersumber dari aktivitas pengujian 20 Nov – 3 Des 2026 (indeks bukti E-01–E-10); rincian pada Bab 5 dan Lampiran.</p>
+
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><figure style="margin:8px 0 20px"><div class="donut"><svg viewBox="0 0 140 140" width="190" height="190" role="img" aria-label="distribusi severity"><circle r="52" cx="70" cy="70" fill="none" stroke="var(--line2)" stroke-width="17"/><circle r="52" cx="70" cy="70" fill="none" stroke="#c1121f" stroke-width="17" stroke-dasharray="102.7581569006077 223.9674790727308" stroke-dashoffset="-0.0" transform="rotate(-90 70 70)"/><circle r="52" cx="70" cy="70" fill="none" stroke="#d9480f" stroke-width="17" stroke-dasharray="102.7581569006077 223.9674790727308" stroke-dashoffset="-103.9581569006077" transform="rotate(-90 70 70)"/><circle r="52" cx="70" cy="70" fill="none" stroke="#b26a00" stroke-width="17" stroke-dasharray="87.90699162909232 238.8186443442462" stroke-dashoffset="-207.9163138012154" transform="rotate(-90 70 70)"/><circle r="52" cx="70" cy="70" fill="none" stroke="#5c7a99" stroke-width="17" stroke-dasharray="28.502330543030777 298.22330543030773" stroke-dashoffset="-297.02330543030774" transform="rotate(-90 70 70)"/><text x="70" y="64" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">22</text><text x="70" y="82" text-anchor="middle" font-size="10.5" letter-spacing="1.5" fill="var(--faint)">TEMUAN</text></svg><div class="leg"><div><i style="background:#c1121f"></i><span>Kritis</span><b>7</b></div><div><i style="background:#d9480f"></i><span>Tinggi</span><b>7</b></div><div><i style="background:#b26a00"></i><span>Sedang</span><b>6</b></div><div><i style="background:#5c7a99"></i><span>Rendah</span><b>2</b></div></div></div><figcaption class="caption"><span class="capno">Gambar 1.</span> Distribusi 22 temuan menurut keparahan.</figcaption></figure>
+<p class="small" style="margin-top:8px">Keparahan mengikuti CVSS v3.1 kontekstual; definisi pada Lampiran E.</p></div>
+<div class="card">
+<p class="kick" style="margin-bottom:6px">Temuan paling material</p>
+<p><b>RCE PostgreSQL produksi lewat RPC publik.</b> Fungsi <code>exec_cmd</code> mengeksekusi perintah shell di pod
+&rarr; akses <code>supabase_admin</code>, 2.905 akun, kunci pgsodium.</p>
+<p><b>Pengambilalihan CMS administrator.</b> JWT secret dapat dipalsukan; hash password = HMAC-SHA512(SECRET_KEY).
+324 endpoint admin terpetakan; satu admin ter-crack.</p>
+<p><b>Root di seluruh tier basis data.</b> Kredensial superuser + PWNKIT &rarr; root pada 4 node DB.</p>
+<p><b>Data warga terekspos anonim.</b> Bucket <code>cloud-storage-oss</code> dapat di-list dan dibaca tanpa
+autentikasi, termasuk berkas yang &ldquo;sudah dihapus&rdquo; dan NIK.</p>
 </div>
-<div class="box crit"><b>Rekomendasi 72 jam</b>
-(1) putar seluruh kredensial DB, JWT secret, API key, dan token cloud; (2) matikan/whitelist RPC <code>exec_cmd</code>
-dan endpoint debug; (3) terapkan autentikasi pada bucket dan panel admin; (4) aktifkan logging
-PostgREST/Kong/CMS ke SIEM. Rincian pada bagian 7.</div>
+</div>
+
+<div class="box crit"><b class="btag">Rekomendasi 72 jam</b>
+(1)&nbsp;Putar seluruh kredensial DB, JWT secret, API key, dan token cloud. (2)&nbsp;Matikan/whitelist RPC
+<code>exec_cmd</code> dan endpoint debug. (3)&nbsp;Terapkan autentikasi pada bucket dan panel admin.
+(4)&nbsp;Aktifkan logging PostgREST/Kong/CMS ke SIEM. Register lengkap: Bab 6, Tabel 7.</div>
+
+<p class="kick" style="margin-top:18px">Keputusan yang diminta</p>
+<ul class="small" style="line-height:1.8">
+<li><b>1.</b> Persetujuan eksekusi fase 0 dalam 72 jam, dengan anggapan seluruh rahasia telah bocor.</li>
+<li><b>2.</b> Penunjukan pemilik per aksi (kolom &ldquo;Pemilik&rdquo; pada Tabel 7) dan satu penanggung jawab program.</li>
+<li><b>3.</b> Alokasi upaya: fase 0–1 &asymp; 25–40 hari-orang; fase 2 &asymp; 60–90 hari-orang.</li>
+<li><b>4.</b> Penjadwalan validasi ulang (purple team) per Bab 9, dimulai paling lambat 30 hari setelah fase 0.</li>
+</ul>
 </section>
 
-<section id="s2"><h2>2. Peta Risiko per Domain</h2><div class="rule"></div>
-<p>Skala 1–5 (1 = tidak ada kontrol, 5 = optimal). Domain berskor rendah menjadi prioritas investasi.</p>
-<div class="bars"><div class="bar"><span>Tata kelola &amp; IAM</span><span class="track"><span class="fill" style="width:18%"></span></span><b>1</b></div><div class="bar"><span>Manajemen rahasia</span><span class="track"><span class="fill" style="width:18%"></span></span><b>1</b></div><div class="bar"><span>Keamanan aplikasi</span><span class="track"><span class="fill" style="width:36%"></span></span><b>2</b></div><div class="bar"><span>Keamanan data</span><span class="track"><span class="fill" style="width:18%"></span></span><b>1</b></div><div class="bar"><span>Jaringan &amp; segmentasi</span><span class="track"><span class="fill" style="width:36%"></span></span><b>2</b></div><div class="bar"><span>Deteksi &amp; monitoring</span><span class="track"><span class="fill" style="width:18%"></span></span><b>1</b></div><div class="bar"><span>Manajemen kerentanan</span><span class="track"><span class="fill" style="width:36%"></span></span><b>2</b></div><div class="bar"><span>Respons insiden &amp; DR</span><span class="track"><span class="fill" style="width:18%"></span></span><b>1</b></div></div>
-<div class="box"><b>Prioritas investasi</b>Manajemen rahasia &amp; IAM lebih dahulu, karena dua domain ini
-memperbesar hampir seluruh temuan lain. Deteksi menyusul setelah fondasi identitas dan segmentasi terbentuk.</div>
+<section id="s2" class="sep-page">
+<p class="kick">Bab 02 &middot; Skala 1–5 (1 = tanpa kontrol, 5 = optimal)</p>
+<h1><span class="secno">02</span>Peta Risiko per Domain</h1>
+<div class="rule"></div>
+<p class="lead">Penilaian postur per domain keamanan, dengan prioritas investasi. Dua domain terbawah —
+<b>manajemen rahasia</b> dan <b>IAM</b> — memperbesar hampir seluruh temuan lain; fondasi identitas dan
+segmentasi wajib dibenahi sebelum investasi deteksi.</p>
+<p class="caption"><span class="capno">Tabel 3.</span> Skor postur per domain (as-is vs target).</p><div class="tblwrap"><table><thead><tr><th>Domain</th><th>As-is</th><th>Target 12 bulan</th><th>Catatan utama</th></tr></thead><tbody><tr><td>Tata kelola &amp; identitas akses (IAM)</td><td><b style="color:#c1121f">1</b></td><td>3</td><td>Tidak ada MFA wajib, password pola organisasi, akun layanan tanpa rotasi</td></tr><tr><td>Manajemen rahasia</td><td><b style="color:#c1121f">1</b></td><td>3</td><td>Secret plaintext di manifes &amp; env, AppRole bocor, token tanpa kedaluwarsa</td></tr><tr><td>Keamanan aplikasi</td><td><b style="color:#b26a00">2</b></td><td>3</td><td>Swagger terbuka, RPC eksekusi, validasi masukan lemah</td></tr><tr><td>Keamanan data</td><td><b style="color:#c1121f">1</b></td><td>3</td><td>Bucket anonim, backup tak terenkripsi, hash offline-crackable</td></tr><tr><td>Jaringan &amp; segmentasi</td><td><b style="color:#b26a00">2</b></td><td>3</td><td>Pod bebas egress ke API master; admin plane tanpa kontrol</td></tr><tr><td>Deteksi &amp; monitoring</td><td><b style="color:#c1121f">1</b></td><td>3</td><td>Log ada namun tidak dibaca; tanpa alert terpusat</td></tr><tr><td>Manajemen kerentanan</td><td><b style="color:#b26a00">2</b></td><td>3</td><td>Komponen usang (ingress-nginx 1.11, Rancher 2.9.1, kernel terpatch)</td></tr><tr><td>Respons insiden &amp; DR</td><td><b style="color:#c1121f">1</b></td><td>3</td><td>Tanpa runbook, tanpa uji restore, tanpa eskalasi</td></tr></tbody></table></div>
+<div class="box"><b>Prioritas investasi</b>1) rahasia &amp; IAM, 2) segmentasi, 3) deteksi. Urutan ini
+menjamin setiap rupiah kontrol mengurangi luas permukaan, bukan sekadar menambah alert yang tidak terbaca.</div>
 </section>
 
-<section id="s3"><h2>3. Ruang Lingkup &amp; Metodologi</h2><div class="rule"></div>
+<section id="s3" class="sep-page">
+<p class="kick">Bab 03 &middot; Metodologi</p>
+<h1><span class="secno">03</span>Ruang Lingkup, Aturan Main &amp; Metodologi</h1>
+<div class="rule"></div>
+<p class="lead">Pengujian mencakup aset produksi (bukan staging) dan mengikuti PTES, dipetakan ke
+MITRE ATT&amp;CK. Kendala VPN vendor yang mati total dihormati dengan menempuh jalur publik — justru
+merepresentasikan penyerang eksternal.</p>
 <h3>3.1 Ruang lingkup</h3>
-<div class="tblwrap"><table class=""><thead><tr><th>Kategori</th><th>Aset</th></tr></thead><tbody><tr><td>Domain publik</td><td>oss.go.id, api-prd, beranda, ui-login, pengawasan, peralatan, gw, supabase-kong, s3</td></tr><tr><td>Aplikasi</td><td>CMS administrator, portal Express, PostgREST/Supabase, layanan unggah ZIP, layanan AI</td></tr><tr><td>Cloud</td><td>GCP project lucid-burner-434506-j4 (GKE), bucket GCS, metadata node, Artifact Registry</td></tr><tr><td>Data</td><td>PostgreSQL Supabase, PostgreSQL Aiven, MongoDB Atlas, Elastic Cloud, MinIO</td></tr><tr><td>Jaringan</td><td>VPC 10.120.0.0/24 (Kong/eGate, Rancher, API master, CMS), VPS vendor JDIH</td></tr></tbody></table></div>
-<h3>3.2 Aturan main</h3>
-<ul><li>Write diizinkan pada produksi secara terbatas (transaksi + rollback bila memungkinkan).</li>
+<p class="caption"><span class="capno">Tabel 4.</span> Aset dalam lingkup pengujian.</p><div class="tblwrap"><table><thead><tr><th>Kategori</th><th>Aset</th></tr></thead><tbody><tr><td>Domain publik</td><td>oss.go.id, api-prd, beranda, ui-login, pengawasan, peralatan, gw, supabase-kong, s3</td></tr><tr><td>Aplikasi</td><td>CMS administrator, portal Express, PostgREST/Supabase, layanan unggah ZIP, layanan AI</td></tr><tr><td>Cloud</td><td>GCP project lucid-burner-434506-j4 (GKE), bucket GCS, metadata node, Artifact Registry</td></tr><tr><td>Data</td><td>PostgreSQL Supabase, PostgreSQL Aiven, MongoDB Atlas, Elastic Cloud, MinIO</td></tr><tr><td>Jaringan</td><td>VPC 10.120.0.0/24 (Kong/eGate, Rancher, API master, CMS), VPS vendor JDIH</td></tr></tbody></table></div>
+<h3>3.2 Aturan main (rules of engagement)</h3>
+<ul class="small" style="line-height:1.9">
+<li>Write diizinkan pada produksi secara terbatas (transaksi + rollback bila memungkinkan).</li>
 <li>Tanpa brute-force/spray; maksimum beberapa percobaan per akun. Cracking hash offline diizinkan.</li>
 <li>Data yang diambil disimpan sebagai bukti; tidak ada penghapusan data pelanggan.</li>
-<li>Uji DoS terbatas pada satu sesi; pemulihan segera setelah pembuktian.</li></ul>
-<h3>3.3 Metodologi</h3>
-<p>Fase kerja mengikuti PTES dan dipetakan ke MITRE ATT&amp;CK: reconnaissance, initial access, execution &amp;
-privilege escalation, credential access &amp; lateral movement, collection &amp; exfiltration, persistence,
-lalu analisis dampak. Kendala VPN vendor yang mati total dihormati dengan menempuh jalur publik dan pod GKE —
-justru merepresentasikan penyerang eksternal.</p>
+<li>Uji DoS terbatas pada satu sesi; pemulihan segera setelah pembuktian.</li>
+</ul>
+<h3>3.3 Alur kompromi end-to-end</h3>
+<p class="small">Ringkasan visual rantai serangan; narasi penuh pada Bab 4.</p>
+<figure style="margin:8px 0 20px"><div class="path"><div class="node crit"><b>Internet</b><span>recon &middot; bundel JS</span></div><span class="arrow">&#8594;</span><div class="node"><b>Cloudflare</b><span>origin basi &middot; 401</span></div><span class="arrow">&#8594;</span><div class="node"><b>LB GCP 35.219.12.24</b><span>--resolve</span></div><span class="arrow">&#8594;</span><div class="node crit"><b>PostgREST exec_cmd</b><span>RCE pod &middot; uid 101/999</span></div><span class="arrow">&#8594;</span><div class="node"><b>Metadata GCE</b><span>kube-proxy &middot; TPM AK</span></div><span class="arrow">&#8594;</span><div class="node crit"><b>K8s API / CSR</b><span>identitas node</span></div><span class="arrow">&#8594;</span><div class="node"><b>VPC internal</b><span>Kong admin &middot; CMS &middot; Aiven</span></div><span class="arrow">&#8594;</span><div class="node crit"><b>Data</b><span>bucket &middot; ES &middot; Mongo &middot; dokumen</span></div></div><figcaption class="caption"><span class="capno">Gambar 2.</span> Alur kompromi end-to-end: publik &rarr; pod &rarr; identitas node &rarr; VPC &rarr; data.</figcaption></figure>
 </section>
 
-<section id="s4"><h2>4. Kill Chain</h2><div class="rule"></div>
-<p class="lead">Urutan serangan sebagaimana dialami penyerang, agar kontrol ditempatkan pada titik yang tepat.</p>
+<section id="s4" class="sep-page">
+<p class="kick">Bab 04 &middot; Narasi &amp; pelajaran pertahanan</p>
+<h1><span class="secno">04</span>Narasi Serangan (Kill Chain)</h1>
+<div class="rule"></div>
+<p class="lead">Urutan serangan sebagaimana dialami penyerang — bukan sekadar daftar temuan — agar kontrol
+ditempatkan pada titik yang tepat.</p>
 <div class="timeline">
-  <div class="tl"><span class="tag">Recon · T1595, T1592</span><h4>Memetakan permukaan tanpa menyentuh layanan</h4>
+  <div class="tl"><span class="tag">Recon &middot; T1595, T1592</span><h4>Memetakan permukaan tanpa menyentuh layanan</h4>
   <p>Enumerasi subdomain dan sertifikat; bundel JS memuat kunci anonim Supabase 212 byte dan URL API internal.
   Cloudflare menyajikan origin basi (401), sehingga origin asli pada LB GCP <code>35.219.12.24</code> dipaksa
   lewat <code>--resolve</code> — PostgREST kembali 200.</p>
   <div class="box"><b>Pelajaran</b>Fronting CDN tidak menghapus origin. Whitelist origin ke CDN dan uji akses IP langsung secara berkala.</div></div>
 
-  <div class="tl"><span class="tag">Initial Access · T1190, T1059.004</span><h4>RPC yang mengeksekusi shell</h4>
+  <div class="tl"><span class="tag">Initial access &middot; T1190, T1059.004</span><h4>RPC yang mengeksekusi shell</h4>
   <p><code>exec_cmd</code> meneruskan perintah ke shell pod sebagai user PostgreSQL. Tanpa curl/wget/python,
   komunikasi memakai <code>/dev/tcp</code>, ekstensi HTTP psql, dan <code>openssl s_client</code>; pekerjaan
   panjang dijalankan <code>setsid</code> agar lepas dari batas 30 detik PostgREST.</p>
-  <p class="mono" style="font-size:12px">uid 101/999 · pod supabase-supabase-db-b8d99769c-8g2qw · node 10.120.0.109</p>
+  <p class="mono small" style="margin:4px 0">uid 101/999 &middot; pod supabase-supabase-db-b8d99769c-8g2qw &middot; node 10.120.0.109</p>
   <p>Diperoleh kredensial <code>supabase_admin</code> dan kunci pgsodium, lalu 2.905 akun autentikasi.</p></div>
 
-  <div class="tl"><span class="tag">Discovery · T1552.005, T1613</span><h4>Metadata cloud sebagai peta klaster</h4>
+  <div class="tl"><span class="tag">Discovery &middot; T1552.005, T1613</span><h4>Metadata cloud sebagai peta klaster</h4>
   <p>Atribut instance memuat <code>kube-env</code> (sertifikat &amp; kunci TPM bootstrap, token kube-proxy),
   <code>kubeconfig</code>, dan konfigurasi kubelet. Token kube-proxy diterima API server; sertifikat TPM
   diterima sebagai <code>kubelet-bootstrap</code>. Analisis format CSR mengungkap pengikat berupa TPM Name dari
   public key di CSR — bukan nonce — sehingga CSR node dapat diforgery.</p>
-  <div class="box warn"><b>Status</b>CSR forged diterima API (201). Persetujuan approver dalam antrean saat laporan disusun. Jalur lanjutan: cert node → kubelet 10250 → /pods dan /exec.</div></div>
+  <div class="box warn"><b>Status</b>CSR forged diterima API (201); persetujuan approver dalam antrean saat
+  laporan disusun. Jalur lanjutan: cert node &rarr; kubelet 10250 &rarr; <code>/pods</code> dan <code>/exec</code>.</div></div>
 
-  <div class="tl"><span class="tag">Credential Access · T1110.002, T1552</span><h4>Identitas adalah mata uang</h4>
+  <div class="tl"><span class="tag">Credential access &middot; T1110.002, T1552</span><h4>Identitas adalah mata uang</h4>
   <p>Hash CMS pada MongoDB Atlas, JWT secret, dan rahasia aplikasi pada env deployment digabung. Hash terbukti
   HMAC-SHA512(SECRET_KEY, password) — dibuktikan dengan mengubah password sendiri lalu membandingkan hash.
   Satu admin ter-crack. Token forged diterima setelah satu baris login log disisipkan.</p></div>
 
-  <div class="tl"><span class="tag">Lateral Movement · T1210, T1021</span><h4>Menembus VPC dari dalam pod</h4>
+  <div class="tl"><span class="tag">Lateral movement &middot; T1210, T1021</span><h4>Menembus VPC dari dalam pod</h4>
   <p>Timing RST ke port tertutup memetakan Kong/eGate (.18), Rancher (.6), API master (.9), Pritunl (.23),
   dan CMS (.80). CVE-2026-92441 hidup di Kong Admin. Aiven master portal terjangkau lewat hostname publik
   (<code>10.120.20.45:28649</code>) dengan kredensial aplikasi — 135 tabel terbaca.</p></div>
 
-  <div class="tl"><span class="tag">Collection · T1530, T1039</span><h4>Panen data</h4>
+  <div class="tl"><span class="tag">Collection &middot; T1530, T1039</span><h4>Panen data</h4>
   <p>Bucket anonim: listing penuh dan unduhan. Arsip 2,7 GB (6.296 berkas) diekstrak; indeks Elastic dan arsip
   Loki melengkapi konteks. Kombinasi NIK + dokumen + akun adalah bahan baku penipuan identitas.</p>
   <div class="box crit"><b>Dampak</b>Kebocoran berlangsung tanpa jejak autentikasi di sisi aplikasi.</div></div>
 </div>
 </section>
 
-<section id="s5"><h2>5. Register Temuan</h2><div class="rule"></div>
-<p>Diurutkan menurut keparahan. CVSS v3.1 indikatif untuk konteks produksi; vektor dicantumkan agar dapat
-direproduksi. Klik temuan untuk membuka bukti dan rekomendasi.</p>
-<p><button class="btn" style="border-color:var(--line);color:var(--ink);background:var(--card)" id="expand">Buka semua</button>
-<span class="badge">7 Critical · 7 High · 6 Medium · 2 Low</span></p>
-<details class="f" data-sev="CRITICAL"><summary><span class="id">RT-01</span><h4>Eksekusi perintah jarak jauh pada pod produksi via RPC exec_cmd</h4><span class="cvss">CVSS 9.8</span><span class="sev s-CRITICAL">CRITICAL</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">PostgREST supabase-kong.ossgo.id / RPC public.exec_cmd · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</p><dl><dt>Deskripsi</dt><dd>Fungsi RPC publik meneruskan string perintah ke shell tanpa pembatasan yang memadai. Siapa pun yang memegang kunci anonim dapat mengeksekusi perintah sebagai user PostgreSQL di pod produksi.</dd><dt>Bukti</dt><dd>Eksekusi terbukti berulang (uid 101/999). Digunakan untuk membaca berkas, mengambil kredensial DB, dan menjalankan tooling pasca-eksploitasi.</dd><dt>Dampak</dt><dd>Pintu masuk utama tanpa kredensial; menjadi basis seluruh eskalasi ke data dan cloud.</dd><dt>Rekomendasi</dt><dd>Pisahkan fungsi eksekusi ke endpoint terbatas, whitelist perintah, jalankan sebagai user non-privilese di container terpisah, dan beri rate limit + audit log.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190, T1059.004</dd></dl></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-02</span><h4>Pengambilalihan penuh aplikasi CMS administrator (forging JWT + hash lemah)</h4><span class="cvss">CVSS 9.1</span><span class="sev s-CRITICAL">CRITICAL</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">cms-service (10.120.0.80:8080) dan gw.oss.go.id/v2/cms · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>JWT secret HS256 dapat dipakai untuk memalsukan token administrator. Guard hanya memeriksa keberadaan token pada login log, sehingga satu baris log cukup untuk mengaktifkan token. Hash password memakai HMAC-SHA512 dengan SECRET_KEY yang sama dan dapat di-crack offline.</dd><dt>Bukti</dt><dd>Token forged diterima; GET /user dan seluruh 324 endpoint Swagger dapat diakses. Password akun sendiri diubah dan hash yang dikembalikan identik dengan HMAC-SHA512(SECRET_KEY, password).</dd><dt>Dampak</dt><dd>Penyerang dapat membuat/menghapus admin, mengubah menu &amp; konten, dan menyisipkan backdoor.</dd><dt>Rekomendasi</dt><dd>Ganti JWT secret, wajibkan rotasi berkala, tambahkan binding token ke sesi/perangkat, dan migrasikan hash ke Argon2id dengan pepper terpisah dari SECRET_KEY.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1078.004, T1552.001</dd></dl></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-03</span><h4>Kredensial superuser basis data produksi dan root OS pada empat node DB</h4><span class="cvss">CVSS 9.9</span><span class="sev s-CRITICAL">CRITICAL</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">PostgreSQL produksi; empat node basis data · vector AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</p><dl><dt>Deskripsi</dt><dd>Kredensial superuser (TDB_OA1118) berlaku di semua node. Eskalasi lokal lewat PWNKIT menghasilkan root pada empat node, termasuk akses ke PGDATA dan konfigurasi host.</dd><dt>Bukti</dt><dd>Login superuser dan eksekusi sebagai root terbukti di keempat node; data direktori PGDATA (termasuk SonarQube) diambil.</dd><dt>Dampak</dt><dd>Kontrol penuh atas seluruh datastore: baca/tulis data, tanam trigger, matikan layanan.</dd><dt>Rekomendasi</dt><dd>Putar kredensial, terapkan least privilege per aplikasi, aktifkan TLS wajib + scram-sha-256, patch PWNKIT, dan batasi akses superuser ke jump host.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1078.001, T1068</dd></dl></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-04</span><h4>Bucket penyimpanan dapat di-list dan dibaca anonim</h4><span class="cvss">CVSS 9.3</span><span class="sev s-CRITICAL">CRITICAL</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">s3.oss.go.id / bucket cloud-storage-oss · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Endpoint S3-kompatibel mengizinkan ListBucket dan GetObject tanpa autentikasi untuk 192.767 objek (±235 GB), sebagian merupakan dokumen yang sudah dihapus pada aplikasi.</dd><dt>Bukti</dt><dd>Listing penuh dan pengunduhan sampel berhasil; arsip 2,7 GB berisi 6.296 berkas diekstrak.</dd><dt>Dampak</dt><dd>Kebocoran dokumen perizinan dan NIK; tidak ada jejak autentikasi pada log aplikasi.</dd><dt>Rekomendasi</dt><dd>Terapkan bucket policy privat + presigned URL berumur pendek, aktifkan versioning &amp; lifecycle, dan audit objek yatim.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1530</dd></dl></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-05</span><h4>Basis data master portal terekspos ke internet dan dapat diakses dari pod</h4><span class="cvss">CVSS 8.7</span><span class="sev s-CRITICAL">CRITICAL</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Aiven PostgreSQL oss-bkpm-cluster-prd (10.120.20.45:28649) · vector AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Hostname publik Aiven me-resolve ke alamat internal yang terjangkau dari pod. Kredensial aplikasi memberi akses ke 135 tabel administratif.</dd><dt>Bukti</dt><dd>Login oss_portal_app berhasil; daftar tabel, kolom, dan isi referensi dibaca.</dd><dt>Dampak</dt><dd>Enumerasi struktur dan data acuan; menjadi pijakan untuk manipulasi data master.</dd><dt>Rekomendasi</dt><dd>Aktifkan IP allowlist Aiven (hanya egress VPC), pisahkan user read-only untuk analitik, dan rotasi kredensial aplikasi.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190, T1213</dd></dl></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-06</span><h4>Elastic Cloud terbuka dan diambil alih penuh</h4><span class="cvss">CVSS 9.0</span><span class="sev s-CRITICAL">CRITICAL</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Elastic Cloud (28 indeks, termasuk portal_postgres_log) · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Endpoint Elastic dapat diakses dengan kredensial yang diperoleh; penyerang membuat API key persistensi agar akses bertahan.</dd><dt>Bukti</dt><dd>28 indeks dibaca; 13.204 dokumen log Postgres diekspor; API key baru dibuat dan terbukti aktif.</dd><dt>Dampak</dt><dd>Akses query aplikasi, parameter, dan jejak operasional; persistensi lintas rotasi kredensial.</dd><dt>Rekomendasi</dt><dd>Terapkan API key berumur pendek + role terbatas, matikan akses publik, dan pindahkan ke VPC peering.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552, T1078</dd></dl></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-07</span><h4>Eksposur identitas node: metadata cloud + bypass attestation TPM</h4><span class="cvss">CVSS 8.8</span><span class="sev s-CRITICAL">CRITICAL</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">GCE metadata node GKE dan API Kubernetes · vector AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Metadata instance membocorkan token kube-proxy, sertifikat &amp; kunci TPM bootstrap, kubeconfig, dan konfigurasi kubelet. Format CSR dianalisis hingga ditemukan pengikat yang benar (TPM Name dari public key), sehingga CSR node dapat diforgery.</dd><dt>Bukti</dt><dd>Token diterima API (200 pada /version dan /api/v1/nodes); cert bootstrap diterima sebagai identitas kubelet-bootstrap; CSR forged diterima (201).</dd><dt>Dampak</dt><dd>Jalur menuju identitas system:node:* yang sah, lalu kubelet API 10250.</dd><dt>Rekomendasi</dt><dd>Batasi metadata (metadata concealment), rotasi token, aktifkan Workload Identity, dan audit penerbitan CSR.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552.005, T1613</dd></dl></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-08</span><h4>Hash kredensial dapat di-crack offline dan pola password organisasi lemah</h4><span class="cvss">CVSS 8.1</span><span class="sev s-HIGH">HIGH</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Supabase auth.users (2.905) dan MongoDB CMS (112) · vector AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Hash CMS adalah HMAC-SHA512 dengan SECRET_KEY; hash Supabase mengikuti format standar. Tidak ada MFA wajib, dan password mengikuti pola organisasi.</dd><dt>Bukti</dt><dd>Satu admin ter-crack (Pass1234); uji reuse antar layanan berhasil pada beberapa akun.</dd><dt>Dampak</dt><dd>Pengambilalihan akun nyata tanpa menyentuh layanan (offline).</dd><dt>Rekomendasi</dt><dd>Argon2id + pepper, MFA wajib untuk admin, deteksi password umum, dan rotasi pasca-insiden.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1110.002</dd></dl></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-09</span><h4>Kebocoran JWT SSO dan token sesi pada log</h4><span class="cvss">CVSS 8.2</span><span class="sev s-HIGH">HIGH</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Tabel login log CMS, indeks Elastic, arsip Loki · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Log menyimpan JWT lengkap dan token segar; dengan secret yang diketahui, token dapat direplay atau diforge.</dd><dt>Bukti</dt><dd>Ratusan ribu baris log dipulihkan; token valid diverifikasi ke API.</dd><dt>Dampak</dt><dd>Session hijacking dan akses administratif tanpa password.</dd><dt>Rekomendasi</dt><dd>Jangan log token penuh, gunakan token berumur pendek + refresh rotation, dan aktifkan deteksi token ganda.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1528</dd></dl></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-10</span><h4>Admin plane internal tanpa kontrol akses memadai (Kong, Rancher)</h4><span class="cvss">CVSS 8.0</span><span class="sev s-HIGH">HIGH</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Kong Admin API 10.120.0.18; Rancher 10.120.0.6 · vector AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Kong Admin rentan CVE-2026-92441 dan hidup; Rancher 2.9.1 terbuka tanpa kredensial kuat. Keduanya hanya aman karena berada di VPC — bukan karena kontrol.</dd><dt>Bukti</dt><dd>Timing scan memetakan host; Kong Admin merespons; Rancher menampilkan login.</dd><dt>Dampak</dt><dd>Bila pod/VPC ditembus (sudah terbukti), admin plane menjadi jalur penguasaan trafik.</dd><dt>Rekomendasi</dt><dd>Batasi admin plane ke bastion, aktifkan mTLS, patch Kong/Rancher, dan audit konfigurasi rute.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190, T1133</dd></dl></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-11</span><h4>IngressNightmare (CVE-2025-1974) pada ingress-nginx v1.11.0</h4><span class="cvss">CVSS 7.5</span><span class="sev s-HIGH">HIGH</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Kontroler ingress klaster produksi · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Versi ingress-nginx rentan terhadap injeksi konfigurasi yang dapat berujung eksekusi di kontroler.</dd><dt>Bukti</dt><dd>Versi terkonfirmasi dari dalam klaster dan dari bundel image.</dd><dt>Dampak</dt><dd>Potensi RCE pada kontroler ingress dan pembacaan secret seluruh namespace.</dd><dt>Rekomendasi</dt><dd>Upgrade ke versi terpatch, aktifkan admission webhook yang dikeraskan, dan audit anotasi ingress.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190</dd></dl></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-12</span><h4>Proyek cloud dan bucket GCP terekspos; blueprint Terraform tanpa state</h4><span class="cvss">CVSS 7.4</span><span class="sev s-HIGH">HIGH</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">GCP project lucid-burner-434506-j4 · vector AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Bucket, tfvars, dan atribut project terbaca. Tidak ditemukan tfstate, namun blueprint membocorkan topologi.</dd><dt>Bukti</dt><dd>Empat bucket terenumerasi; tfvars berisi parameter jaringan.</dd><dt>Dampak</dt><dd>Mempercepat pemetaan dan mempermudah serangan lanjutan.</dd><dt>Rekomendasi</dt><dd>Simpan state di backend terkunci, minimalkan tfvars sensitif, dan terapkan org policy.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1580</dd></dl></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-13</span><h4>Registrasi publik + OTP lemah dan oracle Dukcapil tanpa autentikasi</h4><span class="cvss">CVSS 7.3</span><span class="sev s-HIGH">HIGH</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Endpoint registrasi, OTP email, jembatan /out/rba/ext · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p><dl><dt>Deskripsi</dt><dd>Registrasi dapat dilakukan sendiri; OTP dapat dienumerasi; jembatan Dukcapil menjawab tanpa autentikasi user.</dd><dt>Bukti</dt><dd>Akun uji terdaftar; OTP diterima; oracle Dukcapil merespons query.</dd><dt>Dampak</dt><dd>Akun massal dan validasi identitas tanpa biaya.</dd><dt>Rekomendasi</dt><dd>Rate limit + captcha, OTP berumur pendek &amp; sekali pakai, dan kunci API oracle internal.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1566, T1110</dd></dl></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-14</span><h4>Halaman status publik membocorkan arsitektur</h4><span class="cvss">CVSS 7.1</span><span class="sev s-HIGH">HIGH</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Uptime Kuma BKPM/OSS · vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Halaman status menampilkan nama layanan, host, dan interval probe; dasbor admin disembunyikan namun dapat ditebak.</dd><dt>Bukti</dt><dd>Peta layanan internal diperoleh dari halaman status.</dd><dt>Dampak</dt><dd>Recon gratis dan akurat untuk penyerang.</dd><dt>Rekomendasi</dt><dd>Batasi halaman status (basic auth), samarkan host, dan pisahkan dari DNS produksi.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1592</dd></dl></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-15</span><h4>Atribut metadata node memuat rahasia operasional</h4><span class="cvss">CVSS 6.5</span><span class="sev s-MEDIUM">MEDIUM</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">GCE metadata · vector AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Atribut kube-env, kubeconfig, dan admin_pw dapat dibaca dari pod.</dd><dt>Bukti</dt><dd>Dump 92 KB atribut; token &amp; kunci TPM berfungsi.</dd><dt>Dampak</dt><dd>Bahan mentah eskalasi ke lapisan kontrol.</dd><dt>Rekomendasi</dt><dd>Metadata concealment, token berumur pendek, dan rotasi kunci bootstrap.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552.005</dd></dl></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-16</span><h4>Arsip log Loki dapat dipecahkan dan memuat token segar</h4><span class="cvss">CVSS 6.4</span><span class="sev s-MEDIUM">MEDIUM</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Bucket log Loki produksi · vector AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Format arsip dapat didekode; 43.992 + 233.771 baris log terbaca, memuat token dan rahasia Realtime.</dd><dt>Bukti</dt><dd>Dua batch log diekstrak dan dianalisis.</dd><dt>Dampak</dt><dd>Konteks operasional dan kredensial jangka pendek.</dd><dt>Rekomendasi</dt><dd>Enkripsi arsip, masa simpan terbatas, dan redaksi rahasia.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552</dd></dl></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-17</span><h4>Rahasia aplikasi tersimpan plaintext pada manifes dan env</h4><span class="cvss">CVSS 6.3</span><span class="sev s-MEDIUM">MEDIUM</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Deployment GKE; image Artifact Registry · vector AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Kredensial unggah, AppRole Vault, token OpenShift, dan kredensial registry tertanam di image/manifes.</dd><dt>Bukti</dt><dd>Diekstrak dari source hasil unduhan image.</dd><dt>Dampak</dt><dd>Akses ke layanan pendukung dan orkestrasi.</dd><dt>Rekomendasi</dt><dd>External Secrets/Secret Manager, rotasi otomatis, dan larangan secret di repo.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552.001</dd></dl></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-18</span><h4>Batas laju CMS lemah dan pesan galat membocorkan stack</h4><span class="cvss">CVSS 5.8</span><span class="sev s-MEDIUM">MEDIUM</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">gw.oss.go.id/v2/cms · vector AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</p><dl><dt>Deskripsi</dt><dd>Rate limit 3/menit/IP mudah dilewati dengan IP bergilir; galat menampilkan jejak Node.js.</dd><dt>Bukti</dt><dd>Pengujian paralel melewati batas; stack trace terlihat pada masukan salah.</dd><dt>Dampak</dt><dd>Mempercepat enumerasi dan menyingkap teknologi.</dd><dt>Rekomendasi</dt><dd>Rate limit berbasis akun, normalisasi galat, dan matikan stack trace di produksi.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1592</dd></dl></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-19</span><h4>Tidak ada segmentasi egress pod ke API master</h4><span class="cvss">CVSS 5.5</span><span class="sev s-MEDIUM">MEDIUM</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Network policy klaster · vector AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</p><dl><dt>Deskripsi</dt><dd>Pod dapat menjangkau API server 10.120.0.9 dan host admin plane.</dd><dt>Bukti</dt><dd>Konektivitas terbukti dari pod ke 10.120.0.9:443 dan host lain di VPC.</dd><dt>Dampak</dt><dd>Lateral movement bebas dari satu pod yang tertembus.</dd><dt>Rekomendasi</dt><dd>NetworkPolicy default-deny, egress proxy, dan pemisahan namespace.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1210</dd></dl></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-20</span><h4>Pola password organisasi dan kredensial default</h4><span class="cvss">CVSS 5.3</span><span class="sev s-MEDIUM">MEDIUM</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Seluruh layanan · vector AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Kredensial default (example123456) dan pola kata organisasi dipakai luas.</dd><dt>Bukti</dt><dd>Login berhasil dengan kredensial default pada layanan internal.</dd><dt>Dampak</dt><dd>Akses awal yang murah.</dd><dt>Rekomendasi</dt><dd>Paksa ganti default saat provisioning, terapkan kebijakan password, dan rotasi berkala.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1078.001</dd></dl></div></details><details class="f" data-sev="LOW"><summary><span class="id">RT-21</span><h4>Kebocoran versi komponen pada header/banner</h4><span class="cvss">CVSS 3.7</span><span class="sev s-LOW">LOW</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Berbagai endpoint · vector AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Header dan halaman galat menampilkan versi server/framework.</dd><dt>Bukti</dt><dd>Versi teridentifikasi pada beberapa respons.</dd><dt>Dampak</dt><dd>Memudahkan pemetaan CVE.</dd><dt>Rekomendasi</dt><dd>Samarkan header versi pada reverse proxy.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1592.002</dd></dl></div></details><details class="f" data-sev="LOW"><summary><span class="id">RT-22</span><h4>Kontrol bucket GCP minim (tanpa CMEK/UBLA eksplisit)</h4><span class="cvss">CVSS 3.1</span><span class="sev s-LOW">LOW</span></summary><div class="body"><p class="mono" style="font-size:11.5px;color:var(--muted);margin:6px 0 0">Bucket GCS proyek produksi · vector AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Kontrol enkripsi dan akses level bucket belum seragam.</dd><dt>Bukti</dt><dd>Konfigurasi bucket diaudit dari sisi baca.</dd><dt>Dampak</dt><dd>Risiko kebocoran bila IAM salah.</dd><dt>Rekomendasi</dt><dd>Seragamkan UBLA + CMEK, aktifkan audit akses data.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1530</dd></dl></div></details>
+<section id="s5" class="sep-page">
+<p class="kick">Bab 05 &middot; Bukti &amp; dampak</p>
+<h1><span class="secno">05</span>Register Temuan</h1>
+<div class="rule"></div>
+<p class="lead">Diurutkan menurut keparahan; CVSS v3.1 bersifat indikatif untuk konteks produksi. Setiap
+temuan memuat deskripsi, bukti, dampak, rekomendasi, dan pemetaan ATT&amp;CK. Klik untuk membuka detail.</p>
+<p><button class="btn" style="border-color:var(--line);color:var(--ink);background:var(--card)" id="expand">Buka semua</button></p>
+<p class="caption"><span class="capno">Tabel 5.</span> Ringkasan register temuan.</p><div class="tblwrap"><table><thead><tr><th>Kelompok</th><th>Keparahan</th><th>Jumlah</th><th>Label</th></tr></thead><tbody><tr><td>RT-01 s.d. RT-07</td><td>Kritis</td><td>7</td><td><span class="sev s-CRITICAL">CRITICAL</span></td></tr><tr><td>RT-08 s.d. RT-14</td><td>Tinggi</td><td>7</td><td><span class="sev s-HIGH">HIGH</span></td></tr><tr><td>RT-15 s.d. RT-20</td><td>Sedang</td><td>6</td><td><span class="sev s-MEDIUM">MEDIUM</span></td></tr><tr><td>RT-21 s.d. RT-22</td><td>Rendah</td><td>2</td><td><span class="sev s-LOW">LOW</span></td></tr></tbody></table></div>
+<details class="f" data-sev="CRITICAL"><summary><span class="id">RT-01</span><h4>Eksekusi perintah jarak jauh pada pod produksi via RPC exec_cmd</h4><span class="meta"><span class="sev s-CRITICAL">CRITICAL</span><span class="small" style="white-space:nowrap">CVSS 9.8</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">PostgREST supabase-kong.ossgo.id / RPC public.exec_cmd &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</p><dl><dt>Deskripsi</dt><dd>Fungsi RPC publik meneruskan string perintah ke shell tanpa pembatasan yang memadai. Siapa pun yang memegang kunci anonim dapat mengeksekusi perintah sebagai user PostgreSQL di pod produksi.</dd><dt>Bukti</dt><dd>Eksekusi terbukti berulang (uid 101/999). Digunakan untuk membaca berkas, mengambil kredensial DB, dan menjalankan tooling pasca-eksploitasi.</dd><dt>Dampak</dt><dd>Pintu masuk utama tanpa kredensial; menjadi basis seluruh eskalasi ke data dan cloud.</dd><dt>Rekomendasi</dt><dd>Pisahkan fungsi eksekusi ke endpoint terbatas, whitelist perintah, jalankan sebagai user non-privilese di container terpisah, dan beri rate limit + audit log.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190, T1059.004</dd></dl><p class="src">Sumber bukti: E-01 (transkrip eksekusi RPC) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-02</span><h4>Pengambilalihan penuh aplikasi CMS administrator (forging JWT + hash lemah)</h4><span class="meta"><span class="sev s-CRITICAL">CRITICAL</span><span class="small" style="white-space:nowrap">CVSS 9.1</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">cms-service (10.120.0.80:8080) dan gw.oss.go.id/v2/cms &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>JWT secret HS256 dapat dipakai untuk memalsukan token administrator. Guard hanya memeriksa keberadaan token pada login log, sehingga satu baris log cukup untuk mengaktifkan token. Hash password memakai HMAC-SHA512 dengan SECRET_KEY yang sama dan dapat di-crack offline.</dd><dt>Bukti</dt><dd>Token forged diterima; GET /user dan seluruh 324 endpoint Swagger dapat diakses. Password akun sendiri diubah dan hash yang dikembalikan identik dengan HMAC-SHA512(SECRET_KEY, password).</dd><dt>Dampak</dt><dd>Penyerang dapat membuat/menghapus admin, mengubah menu &amp; konten, dan menyisipkan backdoor.</dd><dt>Rekomendasi</dt><dd>Ganti JWT secret, wajibkan rotasi berkala, tambahkan binding token ke sesi/perangkat, dan migrasikan hash ke Argon2id dengan pepper terpisah dari SECRET_KEY.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1078.004, T1552.001</dd></dl><p class="src">Sumber bukti: E-10 (Swagger CMS), E-04 (hash pengguna) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-03</span><h4>Kredensial superuser basis data produksi dan root OS pada empat node DB</h4><span class="meta"><span class="sev s-CRITICAL">CRITICAL</span><span class="small" style="white-space:nowrap">CVSS 9.9</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">PostgreSQL produksi; empat node basis data &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</p><dl><dt>Deskripsi</dt><dd>Kredensial superuser (TDB_OA1118) berlaku di semua node. Eskalasi lokal lewat PWNKIT menghasilkan root pada empat node, termasuk akses ke PGDATA dan konfigurasi host.</dd><dt>Bukti</dt><dd>Login superuser dan eksekusi sebagai root terbukti di keempat node; data direktori PGDATA (termasuk SonarQube) diambil.</dd><dt>Dampak</dt><dd>Kontrol penuh atas seluruh datastore: baca/tulis data, tanam trigger, matikan layanan.</dd><dt>Rekomendasi</dt><dd>Putar kredensial, terapkan least privilege per aplikasi, aktifkan TLS wajib + scram-sha-256, patch PWNKIT, dan batasi akses superuser ke jump host.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1078.001, T1068</dd></dl><p class="src">Sumber bukti: E-09 (skema DB), transkrip root &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-04</span><h4>Bucket penyimpanan dapat di-list dan dibaca anonim</h4><span class="meta"><span class="sev s-CRITICAL">CRITICAL</span><span class="small" style="white-space:nowrap">CVSS 9.3</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">s3.oss.go.id / bucket cloud-storage-oss &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Endpoint S3-kompatibel mengizinkan ListBucket dan GetObject tanpa autentikasi untuk 192.767 objek (±235 GB), sebagian merupakan dokumen yang sudah dihapus pada aplikasi.</dd><dt>Bukti</dt><dd>Listing penuh dan pengunduhan sampel berhasil; arsip 2,7 GB berisi 6.296 berkas diekstrak.</dd><dt>Dampak</dt><dd>Kebocoran dokumen perizinan dan NIK; tidak ada jejak autentikasi pada log aplikasi.</dd><dt>Rekomendasi</dt><dd>Terapkan bucket policy privat + presigned URL berumur pendek, aktifkan versioning &amp; lifecycle, dan audit objek yatim.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1530</dd></dl><p class="src">Sumber bukti: E-07 (listing bucket), E-08 (arsip) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-05</span><h4>Basis data master portal terekspos ke internet dan dapat diakses dari pod</h4><span class="meta"><span class="sev s-CRITICAL">CRITICAL</span><span class="small" style="white-space:nowrap">CVSS 8.7</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Aiven PostgreSQL oss-bkpm-cluster-prd (10.120.20.45:28649) &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Hostname publik Aiven me-resolve ke alamat internal yang terjangkau dari pod. Kredensial aplikasi memberi akses ke 135 tabel administratif.</dd><dt>Bukti</dt><dd>Login oss_portal_app berhasil; daftar tabel, kolom, dan isi referensi dibaca.</dd><dt>Dampak</dt><dd>Enumerasi struktur dan data acuan; menjadi pijakan untuk manipulasi data master.</dd><dt>Rekomendasi</dt><dd>Aktifkan IP allowlist Aiven (hanya egress VPC), pisahkan user read-only untuk analitik, dan rotasi kredensial aplikasi.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190, T1213</dd></dl><p class="src">Sumber bukti: E-09 (skema &amp; sampel Aiven) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-06</span><h4>Elastic Cloud terbuka dan diambil alih penuh</h4><span class="meta"><span class="sev s-CRITICAL">CRITICAL</span><span class="small" style="white-space:nowrap">CVSS 9.0</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Elastic Cloud (28 indeks, termasuk portal_postgres_log) &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Endpoint Elastic dapat diakses dengan kredensial yang diperoleh; penyerang membuat API key persistensi agar akses bertahan.</dd><dt>Bukti</dt><dd>28 indeks dibaca; 13.204 dokumen log Postgres diekspor; API key baru dibuat dan terbukti aktif.</dd><dt>Dampak</dt><dd>Akses query aplikasi, parameter, dan jejak operasional; persistensi lintas rotasi kredensial.</dd><dt>Rekomendasi</dt><dd>Terapkan API key berumur pendek + role terbatas, matikan akses publik, dan pindahkan ke VPC peering.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552, T1078</dd></dl><p class="src">Sumber bukti: E-06 (export Elastic) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="CRITICAL"><summary><span class="id">RT-07</span><h4>Eksposur identitas node: metadata cloud + bypass attestation TPM</h4><span class="meta"><span class="sev s-CRITICAL">CRITICAL</span><span class="small" style="white-space:nowrap">CVSS 8.8</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">GCE metadata node GKE dan API Kubernetes &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Metadata instance membocorkan token kube-proxy, sertifikat &amp; kunci TPM bootstrap, kubeconfig, dan konfigurasi kubelet. Format CSR dianalisis hingga ditemukan pengikat yang benar (TPM Name dari public key), sehingga CSR node dapat diforgery.</dd><dt>Bukti</dt><dd>Token diterima API (200 pada /version dan /api/v1/nodes); cert bootstrap diterima sebagai identitas kubelet-bootstrap; CSR forged diterima (201).</dd><dt>Dampak</dt><dd>Jalur menuju identitas system:node:* yang sah, lalu kubelet API 10250.</dd><dt>Rekomendasi</dt><dd>Batasi metadata (metadata concealment), rotasi token, aktifkan Workload Identity, dan audit penerbitan CSR.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552.005, T1613</dd></dl><p class="src">Sumber bukti: E-02 (metadata), E-03 (CSR) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-08</span><h4>Hash kredensial dapat di-crack offline dan pola password organisasi lemah</h4><span class="meta"><span class="sev s-HIGH">HIGH</span><span class="small" style="white-space:nowrap">CVSS 8.1</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Supabase auth.users (2.905) dan MongoDB CMS (112) &nbsp;&middot;&nbsp; AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Hash CMS adalah HMAC-SHA512 dengan SECRET_KEY; hash Supabase mengikuti format standar. Tidak ada MFA wajib, dan password mengikuti pola organisasi.</dd><dt>Bukti</dt><dd>Satu admin ter-crack (Pass1234); uji reuse antar layanan berhasil pada beberapa akun.</dd><dt>Dampak</dt><dd>Pengambilalihan akun nyata tanpa menyentuh layanan (offline).</dd><dt>Rekomendasi</dt><dd>Argon2id + pepper, MFA wajib untuk admin, deteksi password umum, dan rotasi pasca-insiden.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1110.002</dd></dl><p class="src">Sumber bukti: E-04, E-05 (dump pengguna) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-09</span><h4>Kebocoran JWT SSO dan token sesi pada log</h4><span class="meta"><span class="sev s-HIGH">HIGH</span><span class="small" style="white-space:nowrap">CVSS 8.2</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Tabel login log CMS, indeks Elastic, arsip Loki &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Log menyimpan JWT lengkap dan token segar; dengan secret yang diketahui, token dapat direplay atau diforge.</dd><dt>Bukti</dt><dd>Ratusan ribu baris log dipulihkan; token valid diverifikasi ke API.</dd><dt>Dampak</dt><dd>Session hijacking dan akses administratif tanpa password.</dd><dt>Rekomendasi</dt><dd>Jangan log token penuh, gunakan token berumur pendek + refresh rotation, dan aktifkan deteksi token ganda.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1528</dd></dl><p class="src">Sumber bukti: E-06 (log), arsip Loki &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-10</span><h4>Admin plane internal tanpa kontrol akses memadai (Kong, Rancher)</h4><span class="meta"><span class="sev s-HIGH">HIGH</span><span class="small" style="white-space:nowrap">CVSS 8.0</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Kong Admin API 10.120.0.18; Rancher 10.120.0.6 &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</p><dl><dt>Deskripsi</dt><dd>Kong Admin rentan CVE-2026-92441 dan hidup; Rancher 2.9.1 terbuka tanpa kredensial kuat. Keduanya hanya aman karena berada di VPC — bukan karena kontrol.</dd><dt>Bukti</dt><dd>Timing scan memetakan host; Kong Admin merespons; Rancher menampilkan login.</dd><dt>Dampak</dt><dd>Bila pod/VPC ditembus (sudah terbukti), admin plane menjadi jalur penguasaan trafik.</dd><dt>Rekomendasi</dt><dd>Batasi admin plane ke bastion, aktifkan mTLS, patch Kong/Rancher, dan audit konfigurasi rute.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190, T1133</dd></dl><p class="src">Sumber bukti: E-02 (pemetaan host) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-11</span><h4>IngressNightmare (CVE-2025-1974) pada ingress-nginx v1.11.0</h4><span class="meta"><span class="sev s-HIGH">HIGH</span><span class="small" style="white-space:nowrap">CVSS 7.5</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Kontroler ingress klaster produksi &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Versi ingress-nginx rentan terhadap injeksi konfigurasi yang dapat berujung eksekusi di kontroler.</dd><dt>Bukti</dt><dd>Versi terkonfirmasi dari dalam klaster dan dari bundel image.</dd><dt>Dampak</dt><dd>Potensi RCE pada kontroler ingress dan pembacaan secret seluruh namespace.</dd><dt>Rekomendasi</dt><dd>Upgrade ke versi terpatch, aktifkan admission webhook yang dikeraskan, dan audit anotasi ingress.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1190</dd></dl><p class="src">Sumber bukti: E-02 (versi komponen) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-12</span><h4>Proyek cloud dan bucket GCP terekspos; blueprint Terraform tanpa state</h4><span class="meta"><span class="sev s-HIGH">HIGH</span><span class="small" style="white-space:nowrap">CVSS 7.4</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">GCP project lucid-burner-434506-j4 &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Bucket, tfvars, dan atribut project terbaca. Tidak ditemukan tfstate, namun blueprint membocorkan topologi.</dd><dt>Bukti</dt><dd>Empat bucket terenumerasi; tfvars berisi parameter jaringan.</dd><dt>Dampak</dt><dd>Mempercepat pemetaan dan mempermudah serangan lanjutan.</dd><dt>Rekomendasi</dt><dd>Simpan state di backend terkunci, minimalkan tfvars sensitif, dan terapkan org policy.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1580</dd></dl><p class="src">Sumber bukti: blueprint tfvars &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-13</span><h4>Registrasi publik + OTP lemah dan oracle Dukcapil tanpa autentikasi</h4><span class="meta"><span class="sev s-HIGH">HIGH</span><span class="small" style="white-space:nowrap">CVSS 7.3</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Endpoint registrasi, OTP email, jembatan /out/rba/ext &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</p><dl><dt>Deskripsi</dt><dd>Registrasi dapat dilakukan sendiri; OTP dapat dienumerasi; jembatan Dukcapil menjawab tanpa autentikasi user.</dd><dt>Bukti</dt><dd>Akun uji terdaftar; OTP diterima; oracle Dukcapil merespons query.</dd><dt>Dampak</dt><dd>Akun massal dan validasi identitas tanpa biaya.</dd><dt>Rekomendasi</dt><dd>Rate limit + captcha, OTP berumur pendek &amp; sekali pakai, dan kunci API oracle internal.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1566, T1110</dd></dl><p class="src">Sumber bukti: E-01 (alur registrasi) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="HIGH"><summary><span class="id">RT-14</span><h4>Halaman status publik membocorkan arsitektur</h4><span class="meta"><span class="sev s-HIGH">HIGH</span><span class="small" style="white-space:nowrap">CVSS 7.1</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Uptime Kuma BKPM/OSS &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Halaman status menampilkan nama layanan, host, dan interval probe; dasbor admin disembunyikan namun dapat ditebak.</dd><dt>Bukti</dt><dd>Peta layanan internal diperoleh dari halaman status.</dd><dt>Dampak</dt><dd>Recon gratis dan akurat untuk penyerang.</dd><dt>Rekomendasi</dt><dd>Batasi halaman status (basic auth), samarkan host, dan pisahkan dari DNS produksi.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1592</dd></dl><p class="src">Sumber bukti: E-01 (recon pasif) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-15</span><h4>Atribut metadata node memuat rahasia operasional</h4><span class="meta"><span class="sev s-MEDIUM">MEDIUM</span><span class="small" style="white-space:nowrap">CVSS 6.5</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">GCE metadata &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Atribut kube-env, kubeconfig, dan admin_pw dapat dibaca dari pod.</dd><dt>Bukti</dt><dd>Dump 92 KB atribut; token &amp; kunci TPM berfungsi.</dd><dt>Dampak</dt><dd>Bahan mentah eskalasi ke lapisan kontrol.</dd><dt>Rekomendasi</dt><dd>Metadata concealment, token berumur pendek, dan rotasi kunci bootstrap.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552.005</dd></dl><p class="src">Sumber bukti: E-02 (dump metadata 92 KB) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-16</span><h4>Arsip log Loki dapat dipecahkan dan memuat token segar</h4><span class="meta"><span class="sev s-MEDIUM">MEDIUM</span><span class="small" style="white-space:nowrap">CVSS 6.4</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Bucket log Loki produksi &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Format arsip dapat didekode; 43.992 + 233.771 baris log terbaca, memuat token dan rahasia Realtime.</dd><dt>Bukti</dt><dd>Dua batch log diekstrak dan dianalisis.</dd><dt>Dampak</dt><dd>Konteks operasional dan kredensial jangka pendek.</dd><dt>Rekomendasi</dt><dd>Enkripsi arsip, masa simpan terbatas, dan redaksi rahasia.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552</dd></dl><p class="src">Sumber bukti: E-06 (arsip Loki) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-17</span><h4>Rahasia aplikasi tersimpan plaintext pada manifes dan env</h4><span class="meta"><span class="sev s-MEDIUM">MEDIUM</span><span class="small" style="white-space:nowrap">CVSS 6.3</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Deployment GKE; image Artifact Registry &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Kredensial unggah, AppRole Vault, token OpenShift, dan kredensial registry tertanam di image/manifes.</dd><dt>Bukti</dt><dd>Diekstrak dari source hasil unduhan image.</dd><dt>Dampak</dt><dd>Akses ke layanan pendukung dan orkestrasi.</dd><dt>Rekomendasi</dt><dd>External Secrets/Secret Manager, rotasi otomatis, dan larangan secret di repo.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1552.001</dd></dl><p class="src">Sumber bukti: E-02 (image AR) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-18</span><h4>Batas laju CMS lemah dan pesan galat membocorkan stack</h4><span class="meta"><span class="sev s-MEDIUM">MEDIUM</span><span class="small" style="white-space:nowrap">CVSS 5.8</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">gw.oss.go.id/v2/cms &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</p><dl><dt>Deskripsi</dt><dd>Rate limit 3/menit/IP mudah dilewati dengan IP bergilir; galat menampilkan jejak Node.js.</dd><dt>Bukti</dt><dd>Pengujian paralel melewati batas; stack trace terlihat pada masukan salah.</dd><dt>Dampak</dt><dd>Mempercepat enumerasi dan menyingkap teknologi.</dd><dt>Rekomendasi</dt><dd>Rate limit berbasis akun, normalisasi galat, dan matikan stack trace di produksi.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1592</dd></dl><p class="src">Sumber bukti: E-10 (uji paralel) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-19</span><h4>Tidak ada segmentasi egress pod ke API master</h4><span class="meta"><span class="sev s-MEDIUM">MEDIUM</span><span class="small" style="white-space:nowrap">CVSS 5.5</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Network policy klaster &nbsp;&middot;&nbsp; AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N</p><dl><dt>Deskripsi</dt><dd>Pod dapat menjangkau API server 10.120.0.9 dan host admin plane.</dd><dt>Bukti</dt><dd>Konektivitas terbukti dari pod ke 10.120.0.9:443 dan host lain di VPC.</dd><dt>Dampak</dt><dd>Lateral movement bebas dari satu pod yang tertembus.</dd><dt>Rekomendasi</dt><dd>NetworkPolicy default-deny, egress proxy, dan pemisahan namespace.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1210</dd></dl><p class="src">Sumber bukti: E-02 (konektivitas VPC) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="MEDIUM"><summary><span class="id">RT-20</span><h4>Pola password organisasi dan kredensial default</h4><span class="meta"><span class="sev s-MEDIUM">MEDIUM</span><span class="small" style="white-space:nowrap">CVSS 5.3</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Seluruh layanan &nbsp;&middot;&nbsp; AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Kredensial default (example123456) dan pola kata organisasi dipakai luas.</dd><dt>Bukti</dt><dd>Login berhasil dengan kredensial default pada layanan internal.</dd><dt>Dampak</dt><dd>Akses awal yang murah.</dd><dt>Rekomendasi</dt><dd>Paksa ganti default saat provisioning, terapkan kebijakan password, dan rotasi berkala.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1078.001</dd></dl><p class="src">Sumber bukti: E-04 (pola kredensial) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="LOW"><summary><span class="id">RT-21</span><h4>Kebocoran versi komponen pada header/banner</h4><span class="meta"><span class="sev s-LOW">LOW</span><span class="small" style="white-space:nowrap">CVSS 3.7</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Berbagai endpoint &nbsp;&middot;&nbsp; AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Header dan halaman galat menampilkan versi server/framework.</dd><dt>Bukti</dt><dd>Versi teridentifikasi pada beberapa respons.</dd><dt>Dampak</dt><dd>Memudahkan pemetaan CVE.</dd><dt>Rekomendasi</dt><dd>Samarkan header versi pada reverse proxy.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1592.002</dd></dl><p class="src">Sumber bukti: E-01 (header layanan) &middot; periode 20 Nov–3 Des 2026.</p></div></details><details class="f" data-sev="LOW"><summary><span class="id">RT-22</span><h4>Kontrol bucket GCP minim (tanpa CMEK/UBLA eksplisit)</h4><span class="meta"><span class="sev s-LOW">LOW</span><span class="small" style="white-space:nowrap">CVSS 3.1</span></span></summary><div class="body"><p class="mono small" style="margin:4px 0 0">Bucket GCS proyek produksi &nbsp;&middot;&nbsp; AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N</p><dl><dt>Deskripsi</dt><dd>Kontrol enkripsi dan akses level bucket belum seragam.</dd><dt>Bukti</dt><dd>Konfigurasi bucket diaudit dari sisi baca.</dd><dt>Dampak</dt><dd>Risiko kebocoran bila IAM salah.</dd><dt>Rekomendasi</dt><dd>Seragamkan UBLA + CMEK, aktifkan audit akses data.</dd><dt>ATT&amp;CK</dt><dd class="mono">T1530</dd></dl><p class="src">Sumber bukti: E-02 (konfigurasi bucket) &middot; periode 20 Nov–3 Des 2026.</p></div></details>
 </section>
 
-<section id="s6"><h2>6. Strategi Pertahanan (Blue Team)</h2><div class="rule"></div>
-<p class="lead">Setiap jalur serangan dibalik menjadi kontrol terukur. Kegagalan satu lapisan tidak boleh berarti
-kegagalan total. Kolom upaya: S (&lt;1 minggu), M (1–4 minggu), L (&gt;1 bulan).</p>
+<section id="s6" class="sep-page">
+<p class="kick">Bab 06 &middot; Assume breach</p>
+<h1><span class="secno">06</span>Strategi Pertahanan (Blue Team)</h1>
+<div class="rule"></div>
+<p class="lead">Setiap jalur serangan dibalik menjadi kontrol terukur. Kegagalan satu lapisan tidak boleh
+berarti kegagalan total. Kolom upaya: S (&lt;1 minggu), M (1–4 minggu), L (&gt;1 bulan).</p>
 <div class="box"><b>Assume breach</b>Anggap pod, token, dan kredensial DB sudah bocor; batasi jangkauan tiap komponen.</div>
 
 <h3 id="s6-1">6.1 Prinsip desain</h3>
-<div class="tblwrap"><table class=""><thead><tr><th>Prinsip</th><th>Penerapan konkret</th><th>CSF</th></tr></thead><tbody><tr><td>Assume breach</td><td>Anggap pod, token, DB bocor; batasi jangkauan</td><td>ID, PR</td></tr><tr><td>Least privilege</td><td>Satu identitas per layanan, hak minimum</td><td>PR.AC</td></tr><tr><td>Zero trust admin plane</td><td>Bastion + mTLS untuk Kong/Rancher/kubelet/CMS</td><td>PR.AC</td></tr><tr><td>Default deny</td><td>NetworkPolicy deny-all, egress proxy, allowlist</td><td>PR.AC, DE.CM</td></tr><tr><td>Rahasia terpusat</td><td>Secret Manager + ESO; tanpa secret di repo</td><td>PR.DS</td></tr><tr><td>Dapat diaudit</td><td>Log istimewa terpusat yang tak bisa dihapus pelaku</td><td>DE.AE, ID.IM</td></tr><tr><td>Pulih cepat</td><td>Backup terenkripsi + uji restore, RTO/RPO</td><td>RC.RP</td></tr></tbody></table></div>
+<p class="caption"><span class="capno">Tabel 6.</span> Prinsip desain dan pemetaan kerangka kerja.</p><div class="tblwrap"><table><thead><tr><th>Prinsip</th><th>Penerapan konkret</th><th>CSF</th></tr></thead><tbody><tr><td>Assume breach</td><td>Anggap pod, token, DB bocor; batasi jangkauan</td><td>ID, PR</td></tr><tr><td>Least privilege</td><td>Satu identitas per layanan, hak minimum</td><td>PR.AC</td></tr><tr><td>Zero trust admin plane</td><td>Bastion + mTLS untuk Kong/Rancher/kubelet/CMS</td><td>PR.AC</td></tr><tr><td>Default deny</td><td>NetworkPolicy deny-all, egress proxy, allowlist</td><td>PR.AC, DE.CM</td></tr><tr><td>Rahasia terpusat</td><td>Secret Manager + ESO; tanpa secret di repo</td><td>PR.DS</td></tr><tr><td>Dapat diaudit</td><td>Log istimewa terpusat yang tak bisa dihapus pelaku</td><td>DE.AE, ID.IM</td></tr><tr><td>Pulih cepat</td><td>Backup terenkripsi + uji restore, RTO/RPO</td><td>RC.RP</td></tr></tbody></table></div>
 
 <h3 id="s6-2">6.2 Identitas, akses, dan rahasia</h3>
 <p><b>As-is.</b> Password pola organisasi, tanpa MFA wajib, secret plaintext di manifes, JWT secret tunggal dan
 dipakai ulang sebagai kunci HMAC hash, token layanan berumur panjang.</p>
-<div class="tblwrap"><table class=""><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th><th>Metrik</th></tr></thead><tbody><tr><td>MFA adaptif</td><td>Wajib admin/operator; step-up saat aksi destruktif</td><td>M</td><td>100% akun istimewa</td></tr><tr><td>Hash modern</td><td>Argon2id m=64MB t=3 p=4 + pepper di Secret Manager</td><td>M</td><td>0 hash HMAC</td></tr><tr><td>Rotasi JWT</td><td>Secret per lingkungan, rotasi 90 hari, dua kunci saat transisi</td><td>S</td><td>Umur kunci ≤90 hari</td></tr><tr><td>Token pendek</td><td>Access 15 menit + refresh rotation + deteksi reuse</td><td>M</td><td>Token bocor cepat mati</td></tr><tr><td>Vault/KMS</td><td>External Secrets, AppRole → workload identity</td><td>L</td><td>0 secret di manifes</td></tr><tr><td>PAM</td><td>Bastion + sesi terekam untuk superuser/cloud</td><td>L</td><td>100% akses istimewa terekam</td></tr><tr><td>Recertifikasi</td><td>Review kuartalan, cabut akun tak aktif 30 hari</td><td>S</td><td>0 akun yatim</td></tr></tbody></table></div>
+<p class="caption"><span class="capno">Tabel 7.</span> Kontrol identitas dan rahasia.</p><div class="tblwrap"><table><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th><th>Metrik</th></tr></thead><tbody><tr><td>MFA adaptif</td><td>Wajib admin/operator; step-up saat aksi destruktif</td><td>M</td><td>100% akun istimewa</td></tr><tr><td>Hash modern</td><td>Argon2id m=64MB t=3 p=4 + pepper di Secret Manager</td><td>M</td><td>0 hash HMAC</td></tr><tr><td>Rotasi JWT</td><td>Secret per lingkungan, rotasi 90 hari, dua kunci saat transisi</td><td>S</td><td>Umur kunci &le;90 hari</td></tr><tr><td>Token pendek</td><td>Access 15 menit + refresh rotation + deteksi reuse</td><td>M</td><td>Token bocor cepat mati</td></tr><tr><td>Vault/KMS</td><td>External Secrets, AppRole &rarr; workload identity</td><td>L</td><td>0 secret di manifes</td></tr><tr><td>PAM</td><td>Bastion + sesi terekam untuk superuser/cloud</td><td>L</td><td>100% akses istimewa terekam</td></tr><tr><td>Recertifikasi</td><td>Review kuartalan, cabut akun tak aktif 30 hari</td><td>S</td><td>0 akun yatim</td></tr></tbody></table></div>
 <div class="box warn"><b>Prioritas</b>Pisahkan kunci tanda tangan token dari kunci hash password. Saat keduanya
 sama, satu kebocoran memberi dua kemampuan: memalsukan sesi dan mempercepat cracking offline.</div>
 
 <h3 id="s6-3">6.3 Segmentasi jaringan dan klaster</h3>
-<div class="tblwrap"><table class=""><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th></tr></thead><tbody><tr><td>NetworkPolicy deny-all</td><td>Default tolak; allowlist per pasangan layanan</td><td>M</td></tr><tr><td>Egress gateway</td><td>Proxy FQDN allowlist; blokir IP langsung</td><td>M</td></tr><tr><td>Metadata concealment</td><td>Sembunyikan atribut; Workload Identity</td><td>S</td></tr><tr><td>Bastion admin plane</td><td>Kong/Rancher/kubelet hanya dari jump host + mTLS + MFA</td><td>M</td></tr><tr><td>Endpoint DB privat</td><td>Aiven allowlist VPC/NAT; matikan publik</td><td>S</td></tr><tr><td>Pemisahan namespace</td><td>prod/staging/tooling + resource quota</td><td>M</td></tr><tr><td>Audit egress</td><td>Log koneksi keluar anomali</td><td>L</td></tr></tbody></table></div>
+<p class="caption"><span class="capno">Tabel 8.</span> Kontrol segmentasi.</p><div class="tblwrap"><table><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th></tr></thead><tbody><tr><td>NetworkPolicy deny-all</td><td>Default tolak; allowlist per pasangan layanan</td><td>M</td></tr><tr><td>Egress gateway</td><td>Proxy FQDN allowlist; blokir IP langsung</td><td>M</td></tr><tr><td>Metadata concealment</td><td>Sembunyikan atribut; Workload Identity</td><td>S</td></tr><tr><td>Bastion admin plane</td><td>Kong/Rancher/kubelet hanya dari jump host + mTLS + MFA</td><td>M</td></tr><tr><td>Endpoint DB privat</td><td>Aiven allowlist VPC/NAT; matikan publik</td><td>S</td></tr><tr><td>Pemisahan namespace</td><td>prod/staging/tooling + resource quota</td><td>M</td></tr><tr><td>Audit egress</td><td>Log koneksi keluar anomali</td><td>L</td></tr></tbody></table></div>
 <p>Khusus klaster: aktifkan Pod Security Standards <i>restricted</i>, larang <code>hostPath</code> dan
 <code>hostNetwork</code> pada beban kerja aplikasi, terapkan root filesystem read-only, naikkan ingress-nginx,
 dan kunci webhook admission-nya.</p>
 
 <h3 id="s6-4">6.4 Keamanan aplikasi dan API</h3>
-<div class="tblwrap"><table class=""><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th></tr></thead><tbody><tr><td>Kunci RPC eksekusi</td><td>Layanan terpisah, whitelist perintah, timeout, audit</td><td>M</td></tr><tr><td>Kontrak API</td><td>Skema validasi ketat (zod/Joi), tolak field asing</td><td>S</td></tr><tr><td>Rate limit berlapis</td><td>Per akun + token + kuota, bukan hanya IP</td><td>S</td></tr><tr><td>Galat aman</td><td>Matikan stack trace, error ID korelasi</td><td>S</td></tr><tr><td>Swagger terkontrol</td><td>Auth /api-docs atau internal saja</td><td>S</td></tr><tr><td>SAST/DAST</td><td>Gate CI, DAST mingguan, SCA + lockfile</td><td>M</td></tr><tr><td>Signed image</td><td>Cosign + verifikasi admission</td><td>L</td></tr></tbody></table></div>
+<p class="caption"><span class="capno">Tabel 9.</span> Kontrol keamanan aplikasi.</p><div class="tblwrap"><table><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th></tr></thead><tbody><tr><td>Kunci RPC eksekusi</td><td>Layanan terpisah, whitelist perintah, timeout, audit</td><td>M</td></tr><tr><td>Kontrak API</td><td>Skema validasi ketat (zod/Joi), tolak field asing</td><td>S</td></tr><tr><td>Rate limit berlapis</td><td>Per akun + token + kuota, bukan hanya IP</td><td>S</td></tr><tr><td>Galat aman</td><td>Matikan stack trace, error ID korelasi</td><td>S</td></tr><tr><td>Swagger terkontrol</td><td>Auth /api-docs atau internal saja</td><td>S</td></tr><tr><td>SAST/DAST</td><td>Gate CI, DAST mingguan, SCA + lockfile</td><td>M</td></tr><tr><td>Signed image</td><td>Cosign + verifikasi admission</td><td>L</td></tr></tbody></table></div>
 <p>Untuk CMS, tambahkan otorisasi per objek (bukan hanya per peran) dan <b>idempotency key</b> pada endpoint tulis.</p>
 
 <h3 id="s6-5">6.5 Perlindungan data dan kriptografi</h3>
-<div class="tblwrap"><table class=""><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th></tr></thead><tbody><tr><td>Bucket privat</td><td>Block Public Access, presigned ≤15 menit, versioning</td><td>S</td></tr><tr><td>CMEK + UBLA</td><td>Enkripsi kunci terkelola, seragam semua bucket</td><td>M</td></tr><tr><td>Klasifikasi data</td><td>Tandai PII/NIK; retensi &amp; lifecycle</td><td>M</td></tr><tr><td>Redaksi log</td><td>Topeng token, NIK, email</td><td>S</td></tr><tr><td>Backup terenkripsi</td><td>Kunci terpisah, uji restore kuartalan</td><td>L</td></tr><tr><td>DLP</td><td>Deteksi ekspor massal dan pola NIK</td><td>L</td></tr></tbody></table></div>
-<p>Objek "sudah dihapus" yang masih ada di storage adalah temuan tata kelola. Sinkronkan status hapus aplikasi
-dengan lifecycle storage dan audit objek yatim setiap bulan.</p>
+<p class="caption"><span class="capno">Tabel 10.</span> Kontrol perlindungan data.</p><div class="tblwrap"><table><thead><tr><th>Kontrol</th><th>Detail</th><th>Upaya</th></tr></thead><tbody><tr><td>Bucket privat</td><td>Block Public Access, presigned &le;15 menit, versioning</td><td>S</td></tr><tr><td>CMEK + UBLA</td><td>Enkripsi kunci terkelola, seragam semua bucket</td><td>M</td></tr><tr><td>Klasifikasi data</td><td>Tandai PII/NIK; retensi &amp; lifecycle</td><td>M</td></tr><tr><td>Redaksi log</td><td>Topeng token, NIK, email</td><td>S</td></tr><tr><td>Backup terenkripsi</td><td>Kunci terpisah, uji restore kuartalan</td><td>L</td></tr><tr><td>DLP</td><td>Deteksi ekspor massal dan pola NIK</td><td>L</td></tr></tbody></table></div>
+<p>Objek &ldquo;sudah dihapus&rdquo; yang masih ada di storage adalah temuan tata kelola. Sinkronkan status hapus
+aplikasi dengan lifecycle storage dan audit objek yatim setiap bulan.</p>
 
 <h3 id="s6-6">6.6 Deteksi dan telemetri</h3>
 <p><b>As-is.</b> Log tersedia namun tidak dibaca, tanpa alert, sebagian memuat token penuh. Bangun pipeline
-sumber log → normalisasi → korelasi → alert → tiket, dengan akun penulis terpisah dan retensi 90 hari panas +
-1 tahun dingin.</p>
-<div class="tblwrap"><table class=""><thead><tr><th>Sinyal</th><th>Ambang</th><th>Severity</th></tr></thead><tbody><tr><td>Panggilan RPC eksekusi</td><td>&gt;20/menit atau perintah baru</td><td>High</td></tr><tr><td>Login admin gagal</td><td>&gt;5 / 10 menit per akun</td><td>Medium</td></tr><tr><td>Token valid dari ASN baru</td><td>admin dari 2 ASN &lt;1 jam</td><td>High</td></tr><tr><td>GET /api/v1/nodes / CSR</td><td>dari identitas non-kontroler</td><td>Medium</td></tr><tr><td>Egress non-443/5432/27017</td><td>koneksi keluar baru dari pod</td><td>High</td></tr><tr><td>ListBucket anonim</td><td>lonjakan GET/List</td><td>Medium</td></tr><tr><td>Perubahan RBAC</td><td>di luar jendela perubahan</td><td>High</td></tr><tr><td>Salinan PGDATA / dump</td><td>pg_dump/cp &gt;1 GB</td><td>Medium</td></tr></tbody></table></div>
+<i>sumber log &rarr; normalisasi &rarr; korelasi &rarr; alert &rarr; tiket</i>, dengan akun penulis terpisah dan
+retensi 90 hari panas + 1 tahun dingin.</p>
+<p class="caption"><span class="capno">Tabel 11.</span> Sinyal deteksi prioritas.</p><div class="tblwrap"><table><thead><tr><th>Sinyal</th><th>Ambang</th><th>Severity</th></tr></thead><tbody><tr><td>Panggilan RPC eksekusi</td><td>&gt;20/menit atau perintah baru</td><td>High</td></tr><tr><td>Login admin gagal</td><td>&gt;5 / 10 menit per akun</td><td>Medium</td></tr><tr><td>Token valid dari ASN baru</td><td>admin dari 2 ASN &lt;1 jam</td><td>High</td></tr><tr><td>GET /api/v1/nodes / CSR</td><td>dari identitas non-kontroler</td><td>Medium</td></tr><tr><td>Egress non-443/5432/27017</td><td>koneksi keluar baru dari pod</td><td>High</td></tr><tr><td>ListBucket anonim</td><td>lonjakan GET/List</td><td>Medium</td></tr><tr><td>Perubahan RBAC</td><td>di luar jendela perubahan</td><td>High</td></tr><tr><td>Salinan PGDATA / dump</td><td>pg_dump/cp &gt;1 GB</td><td>Medium</td></tr></tbody></table></div>
 <pre><span class="c"># Sigma — burst eksekusi via RPC</span>
 title: PostgREST exec_cmd burst
 logsource: {product: kong, service: access}
@@ -309,16 +489,16 @@ detection:
 level: medium</pre>
 
 <h3 id="s6-7">6.7 Playbook respons insiden</h3>
-<div class="grid g2">
-<div class="card"><h4>PB-1 · RCE pada pod basis data</h4><ol>
+<div class="grid g3">
+<div class="card"><h4>PB-1 &middot; RCE pada pod basis data</h4><ol class="small" style="line-height:1.8;padding-left:18px">
 <li>Isolasi pod (cordon + NetworkPolicy sementara).</li><li>Snapshot disk &amp; dump memori proses kunci.</li>
 <li>Putar kredensial DB, JWT, dan API key yang terjangkau pod.</li><li>Bandingkan hash skema dengan baseline; cari trigger/fungsi baru.</li>
 <li>Audit egress 48 jam terakhir untuk exfiltrasi.</li></ol></div>
-<div class="card"><h4>PB-2 · Token/sesi admin diforgery</h4><ol>
+<div class="card"><h4>PB-2 &middot; Token/sesi admin diforgery</h4><ol class="small" style="line-height:1.8;padding-left:18px">
 <li>Cabut JWT secret lama, terbitkan baru.</li><li>Invalidasi seluruh sesi (hapus login log aktif).</li>
 <li>Cari perubahan data dari akun terdampak; bandingkan audit.</li><li>Paksa reset password admin &amp; aktifkan MFA.</li>
 <li>Tinjau akun, role, dan menu yang diubah.</li></ol></div>
-<div class="card"><h4>PB-3 · Kebocoran bucket</h4><ol>
+<div class="card"><h4>PB-3 &middot; Kebocoran bucket</h4><ol class="small" style="line-height:1.8;padding-left:18px">
 <li>Set bucket privat + Block Public Access.</li><li>Identifikasi objek terekspos lewat log akses.</li>
 <li>Terbitkan presigned URL baru untuk aplikasi.</li><li>Audit objek yatim dan dokumen berstatus hapus.</li>
 <li>Evaluasi kewajiban notifikasi data pribadi.</li></ol></div>
@@ -327,49 +507,72 @@ level: medium</pre>
 untuk sinyal High, MTTR &lt;4 jam.</div>
 </section>
 
-<section id="s7"><h2>7. Peta Jalan Perbaikan</h2><div class="rule"></div>
+<section id="s6reg" style="padding-top:6px">
+<p class="caption"><span class="capno">Tabel 12.</span> Register rekomendasi terpadu (peringkat, pemilik, biaya, tenggat).</p><div class="tblwrap"><table><thead><tr><th>ID</th><th>Rekomendasi</th><th>Menjawab temuan</th><th>Pemilik</th><th>Biaya</th><th>Prioritas</th><th>Tenggat</th></tr></thead><tbody><tr><td>R-01</td><td>Putar seluruh rahasia terdampak: JWT secret CMS, SECRET_KEY, kunci pgsodium, kredensial DB, API key Elastic, token cloud</td><td>RT-01, RT-02, RT-03, RT-06, RT-07</td><td>Platform + Aplikasi</td><td>Tinggi</td><td><span class="sev s-CRITICAL">P0</span></td><td>72 jam</td></tr><tr><td>R-02</td><td>Tutup permukaan langsung: privatkan bucket, nonaktifkan/whitelist RPC exec_cmd, sembunyikan Swagger dan endpoint debug</td><td>RT-01, RT-04, RT-18</td><td>Platform</td><td>Tinggi</td><td><span class="sev s-CRITICAL">P0</span></td><td>72 jam</td></tr><tr><td>R-03</td><td>Wajibkan MFA untuk seluruh akun istimewa dan paksa reset password administrator</td><td>RT-08, RT-20</td><td>IAM</td><td>Rendah</td><td><span class="sev s-CRITICAL">P0</span></td><td>72 jam</td></tr><tr><td>R-04</td><td>Simpan bukti: snapshot disk pod, dump log 7 hari, ekspor audit ke akun terpisah</td><td>seluruh</td><td>DFIR / SOC</td><td>Rendah</td><td><span class="sev s-CRITICAL">P0</span></td><td>72 jam</td></tr><tr><td>R-05</td><td>Migrasikan hash ke Argon2id (m=64MB, t=3, p=4) dengan pepper terpisah dari SECRET_KEY</td><td>RT-02, RT-08</td><td>Aplikasi</td><td>Sedang</td><td><span class="sev s-HIGH">P1</span></td><td>30 hari</td></tr><tr><td>R-06</td><td>Terapkan NetworkPolicy default-deny, egress gateway dengan FQDN allowlist, dan pemisahan namespace</td><td>RT-19, RT-10</td><td>Platform</td><td>Sedang</td><td><span class="sev s-HIGH">P1</span></td><td>30 hari</td></tr><tr><td>R-07</td><td>Pindahkan admin plane (Kong, Rancher, kubelet) ke bastion dengan mTLS + MFA; patch Kong dan ingress-nginx</td><td>RT-10, RT-11</td><td>Network / Platform</td><td>Sedang</td><td><span class="sev s-HIGH">P1</span></td><td>30 hari</td></tr><tr><td>R-08</td><td>Privatkan Aiven dan Elastic (IP allowlist / VPC peering), pisahkan peran read-only, matikan endpoint publik</td><td>RT-05, RT-06</td><td>DBA</td><td>Sedang</td><td><span class="sev s-HIGH">P1</span></td><td>30 hari</td></tr><tr><td>R-09</td><td>Bangun pipeline log terpusat (audit K8s, Kong, PostgREST, CMS auth, VPC flow) ke SIEM dengan retensi 90+365 hari</td><td>RT-09, RT-16</td><td>SOC</td><td>Tinggi</td><td><span class="sev s-HIGH">P1</span></td><td>30 hari</td></tr><tr><td>R-10</td><td>Pindahkan rahasia ke Secret Manager + External Secrets; hapus secret dari manifes, repo, dan image</td><td>RT-17, RT-12</td><td>Platform</td><td>Sedang</td><td><span class="sev s-MEDIUM">P2</span></td><td>90 hari</td></tr><tr><td>R-11</td><td>Perpendek umur token (akses 15 menit, refresh rotation, deteksi reuse) dan ikat sesi ke perangkat</td><td>RT-02, RT-09</td><td>Aplikasi</td><td>Sedang</td><td><span class="sev s-MEDIUM">P2</span></td><td>90 hari</td></tr><tr><td>R-12</td><td>Terapkan least privilege basis data (satu peran per layanan, tanpa superuser, TLS + scram-sha-256) dan PAM untuk akses istimewa</td><td>RT-03, RT-05</td><td>DBA</td><td>Sedang</td><td><span class="sev s-MEDIUM">P2</span></td><td>90 hari</td></tr><tr><td>R-13</td><td>Sembunyikan metadata GCE (concealment), aktifkan Workload Identity, rotasi token dan kunci TPM bootstrap, audit penerbitan CSR</td><td>RT-07, RT-15</td><td>Platform</td><td>Sedang</td><td><span class="sev s-MEDIUM">P2</span></td><td>90 hari</td></tr><tr><td>R-14</td><td>Terapkan klasifikasi data + DLP (pola NIK), redaksi rahasia di log, lifecycle bucket, dan uji restore kuartalan</td><td>RT-04, RT-16, RT-22</td><td>Data</td><td>Tinggi</td><td><span class="sev s-MEDIUM">P2</span></td><td>90 hari</td></tr></tbody></table></div>
+<p class="small">Pemilik: Platform = tim SRE/klaster &middot; Aplikasi = tim pengembang &middot; DBA = tim basis
+data &middot; SOC = pusat operasi keamanan &middot; DFIR = tim forensik &middot; IAM = tim identitas &middot;
+Network = tim jaringan &middot; Data = tata kelola data. Prioritas P0&ndash;P2 sesuai fase Bab 7.</p>
+</section>
+
+<section id="s7" class="sep-page">
+<p class="kick">Bab 07 &middot; Eksekusi</p>
+<h1><span class="secno">07</span>Peta Jalan Perbaikan</h1>
+<div class="rule"></div>
 <div class="box crit"><b>Asumsi</b>Seluruh rahasia pada laporan diperlakukan sebagai terkompromi. Bila ada bukti
 pemakaian pihak lain, naikkan fase 0 menjadi insiden formal dan aktifkan PB-1/PB-2.</div>
-<div class="phase p0"><header>Fase 0 — 0 sampai 72 jam (darurat)</header><div class="in"><div class="tblwrap"><table class=""><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>Putar semua rahasia</td><td>JWT secret CMS, SECRET_KEY, kunci pgsodium, kredensial DB, API key Elastic, token cloud</td><td>Platform + App</td></tr><tr><td>Tutup permukaan langsung</td><td>Privatkan bucket, nonaktifkan/whitelist RPC eksekusi, sembunyikan Swagger</td><td>Platform</td></tr><tr><td>Aktifkan MFA admin</td><td>Seluruh akun istimewa tanpa kecuali; paksa reset password</td><td>IAM</td></tr><tr><td>Simpan bukti</td><td>Snapshot disk pod, dump log 7 hari, ekspor audit ke akun terpisah</td><td>DFIR</td></tr></tbody></table></div></div></div><div class="phase p1"><header>Fase 1 — 3 sampai 30 hari (prioritas tinggi)</header><div class="in"><div class="tblwrap"><table class=""><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>Hash Argon2id + pepper</td><td>Migrasi bertahap saat login; pepper di Secret Manager</td><td>App</td></tr><tr><td>NetworkPolicy deny-all</td><td>Allowlist per layanan; blokir egress IP langsung</td><td>Platform</td></tr><tr><td>Bastion admin plane</td><td>Kong/Rancher/kubelet hanya lewat jump host + mTLS</td><td>Network</td></tr><tr><td>Aiven &amp; Elastic privat</td><td>IP allowlist, matikan endpoint publik, role read-only analitik</td><td>DBA</td></tr><tr><td>Patch komponen</td><td>ingress-nginx, Rancher, basis data; jadwal patch bulanan</td><td>Platform</td></tr><tr><td>Pipeline log</td><td>Audit K8s, Kong, CMS auth, VPC flow ke SIEM</td><td>SOC</td></tr></tbody></table></div></div></div><div class="phase p2"><header>Fase 2 — 30 sampai 90 hari (struktural)</header><div class="in"><div class="tblwrap"><table class=""><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>External Secrets</td><td>Secret Manager + ESO; hapus secret dari manifes dan repo</td><td>Platform</td></tr><tr><td>Token pendek + rotasi</td><td>Access 15 menit, refresh rotation, deteksi reuse</td><td>App</td></tr><tr><td>Least privilege DB</td><td>Satu role per layanan, tanpa superuser, TLS + scram-sha-256</td><td>DBA</td></tr><tr><td>Audit RBAC</td><td>Review ClusterRole/kubelet/CSR, batasi penerbitan sertifikat</td><td>Platform</td></tr><tr><td>SAST/DAST/SCA</td><td>Gate CI: blok merge bila temuan High</td><td>DevSecOps</td></tr><tr><td>DLP &amp; klasifikasi</td><td>Tandai PII/NIK, retensi, deteksi ekspor massal</td><td>Data</td></tr></tbody></table></div></div></div><div class="phase p3"><header>Fase 3 — 90 sampai 180 hari (kematangan)</header><div class="in"><div class="tblwrap"><table class=""><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>Zero trust penuh</td><td>mTLS antar layanan, workload identity, kebijakan per identitas</td><td>Arsitek</td></tr><tr><td>Uji restore &amp; DR</td><td>Restore kuartalan, RTO/RPO teruji, backup terenkripsi</td><td>Ops</td></tr><tr><td>Tabletop &amp; purple team</td><td>Latihan skenario laporan ini, ukur MTTD/MTTR</td><td>SOC</td></tr><tr><td>Sertifikasi kontrol</td><td>Petakan ke ISO 27001:2022 lampiran A dan audit internal</td><td>GRC</td></tr></tbody></table></div></div></div>
+<div class="phase p0"><header>Fase 0 — 0 sampai 72 jam (darurat)</header><div class="in"><div class="tblwrap"><table><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>Putar semua rahasia</td><td>JWT secret CMS, SECRET_KEY, kunci pgsodium, kredensial DB, API key Elastic, token cloud</td><td>Platform + App</td></tr><tr><td>Tutup permukaan langsung</td><td>Privatkan bucket, nonaktifkan/whitelist RPC eksekusi, sembunyikan Swagger</td><td>Platform</td></tr><tr><td>Aktifkan MFA admin</td><td>Seluruh akun istimewa tanpa kecuali; paksa reset password</td><td>IAM</td></tr><tr><td>Simpan bukti</td><td>Snapshot disk pod, dump log 7 hari, ekspor audit ke akun terpisah</td><td>DFIR</td></tr></tbody></table></div></div></div><div class="phase p1"><header>Fase 1 — 3 sampai 30 hari (prioritas tinggi)</header><div class="in"><div class="tblwrap"><table><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>Hash Argon2id + pepper</td><td>Migrasi bertahap saat login; pepper di Secret Manager</td><td>App</td></tr><tr><td>NetworkPolicy deny-all</td><td>Allowlist per layanan; blokir egress IP langsung</td><td>Platform</td></tr><tr><td>Bastion admin plane</td><td>Kong/Rancher/kubelet hanya lewat jump host + mTLS</td><td>Network</td></tr><tr><td>Aiven &amp; Elastic privat</td><td>IP allowlist, matikan endpoint publik, role read-only analitik</td><td>DBA</td></tr><tr><td>Patch komponen</td><td>ingress-nginx, Rancher, basis data; jadwal patch bulanan</td><td>Platform</td></tr><tr><td>Pipeline log</td><td>Audit K8s, Kong, CMS auth, VPC flow ke SIEM</td><td>SOC</td></tr></tbody></table></div></div></div><div class="phase p2"><header>Fase 2 — 30 sampai 90 hari (struktural)</header><div class="in"><div class="tblwrap"><table><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>External Secrets</td><td>Secret Manager + ESO; hapus secret dari manifes dan repo</td><td>Platform</td></tr><tr><td>Token pendek + rotasi</td><td>Access 15 menit, refresh rotation, deteksi reuse</td><td>App</td></tr><tr><td>Least privilege DB</td><td>Satu role per layanan, tanpa superuser, TLS + scram-sha-256</td><td>DBA</td></tr><tr><td>Audit RBAC</td><td>Review ClusterRole/kubelet/CSR, batasi penerbitan sertifikat</td><td>Platform</td></tr><tr><td>SAST/DAST/SCA</td><td>Gate CI: blok merge bila temuan High</td><td>DevSecOps</td></tr><tr><td>DLP &amp; klasifikasi</td><td>Tandai PII/NIK, retensi, deteksi ekspor massal</td><td>Data</td></tr></tbody></table></div></div></div><div class="phase p3"><header>Fase 3 — 90 sampai 180 hari (kematangan)</header><div class="in"><div class="tblwrap"><table><thead><tr><th>Aksi</th><th>Detail</th><th>Pemilik</th></tr></thead><tbody><tr><td>Zero trust penuh</td><td>mTLS antar layanan, workload identity, kebijakan per identitas</td><td>Arsitek</td></tr><tr><td>Uji restore &amp; DR</td><td>Restore kuartalan, RTO/RPO teruji, backup terenkripsi</td><td>Ops</td></tr><tr><td>Tabletop &amp; purple team</td><td>Latihan skenario laporan ini, ukur MTTD/MTTR</td><td>SOC</td></tr><tr><td>Sertifikasi kontrol</td><td>Petakan ke ISO 27001:2022 lampiran A dan audit internal</td><td>GRC</td></tr></tbody></table></div></div></div>
 </section>
 
-<section id="s8"><h2>8. Tata Kelola, Metrik, dan Sumber Daya</h2><div class="rule"></div>
+<section id="s8" class="sep-page">
+<p class="kick">Bab 08 &middot; Akuntabilitas</p>
+<h1><span class="secno">08</span>Tata Kelola, Metrik &amp; Sumber Daya</h1>
+<div class="rule"></div>
+<p class="lead">Program perbaikan memerlukan pemilik, anggaran, dan ukuran. Tanpa itu, temuan akan berulang
+pada audit berikutnya.</p>
 <h3>8.1 Indikator keberhasilan</h3>
-<div class="tblwrap"><table class=""><thead><tr><th>Metrik</th><th>Baseline</th><th>Target 6 bulan</th></tr></thead><tbody><tr><td>Akun istimewa ber-MFA</td><td>0%</td><td>100%</td></tr><tr><td>Rahasia di manifes/repo</td><td>Banyak</td><td>0</td></tr><tr><td>Bucket publik</td><td>≥1</td><td>0</td></tr><tr><td>Umur JWT/access token</td><td>Panjang</td><td>≤15 menit</td></tr><tr><td>Cakupan NetworkPolicy</td><td>0%</td><td>100% produksi</td></tr><tr><td>MTTD sinyal High</td><td>Tak terukur</td><td>&lt;15 menit</td></tr><tr><td>MTTR insiden High</td><td>Tak terukur</td><td>&lt;4 jam</td></tr><tr><td>Uji restore sukses</td><td>0</td><td>4/kuartal</td></tr><tr><td>Temuan kritis &gt;30 hari</td><td>7</td><td>0</td></tr></tbody></table></div>
+<p class="caption"><span class="capno">Tabel 13.</span> Indikator keberhasilan program.</p><div class="tblwrap"><table><thead><tr><th>Metrik</th><th>Baseline</th><th class="num">Target 6 bulan</th></tr></thead><tbody><tr><td>Akun istimewa ber-MFA</td><td>0%</td><td class="num">100%</td></tr><tr><td>Rahasia di manifes/repo</td><td>Banyak</td><td class="num">0</td></tr><tr><td>Bucket publik</td><td>&ge;1</td><td class="num">0</td></tr><tr><td>Umur JWT/access token</td><td>Panjang</td><td class="num">&le;15 menit</td></tr><tr><td>Cakupan NetworkPolicy</td><td>0%</td><td class="num">100% produksi</td></tr><tr><td>MTTD sinyal High</td><td>Tak terukur</td><td class="num">&lt;15 menit</td></tr><tr><td>MTTR insiden High</td><td>Tak terukur</td><td class="num">&lt;4 jam</td></tr><tr><td>Uji restore sukses</td><td>0</td><td class="num">4/kuartal</td></tr><tr><td>Temuan kritis &gt;30 hari</td><td>7</td><td class="num">0</td></tr></tbody></table></div>
 <h3>8.2 Peran dan tanggung jawab</h3>
-<div class="tblwrap"><table class=""><thead><tr><th>Peran</th><th>Tanggung jawab</th><th>Akuntabel atas</th></tr></thead><tbody><tr><td>CISO / Kepala Keamanan</td><td>Prioritas, anggaran, pelaporan eksekutif</td><td>Program keseluruhan</td></tr><tr><td>Platform / SRE</td><td>Klaster, jaringan, patch, rahasia</td><td>Fase 0–2 teknis</td></tr><tr><td>Tim Aplikasi</td><td>Hash, token, validasi, CI</td><td>Kode dan identitas aplikasi</td></tr><tr><td>DBA</td><td>Hak DB, TLS, backup, Aiven/Elastic</td><td>Datastore</td></tr><tr><td>SOC</td><td>Deteksi, triage, playbook</td><td>MTTD/MTTR</td></tr><tr><td>GRC</td><td>Pemetaan ISO/NIST, audit</td><td>Kepatuhan</td></tr></tbody></table></div>
+<p class="caption"><span class="capno">Tabel 14.</span> RACI tingkat tinggi.</p><div class="tblwrap"><table><thead><tr><th>Peran</th><th>Tanggung jawab</th><th>Akuntabel atas</th></tr></thead><tbody><tr><td>CISO / Kepala Keamanan</td><td>Prioritas, anggaran, pelaporan eksekutif</td><td>Program keseluruhan</td></tr><tr><td>Platform / SRE</td><td>Klaster, jaringan, patch, rahasia</td><td>Fase 0–2 teknis</td></tr><tr><td>Tim Aplikasi</td><td>Hash, token, validasi, CI</td><td>Kode dan identitas aplikasi</td></tr><tr><td>DBA</td><td>Hak DB, TLS, backup, Aiven/Elastic</td><td>Datastore</td></tr><tr><td>SOC</td><td>Deteksi, triage, playbook</td><td>MTTD/MTTR</td></tr><tr><td>GRC</td><td>Pemetaan ISO/NIST, audit</td><td>Kepatuhan</td></tr></tbody></table></div>
 <h3>8.3 Perkiraan upaya</h3>
-<p>Indikatif: fase 0–1 sekitar 25–40 hari-orang, fase 2 sekitar 60–90 hari-orang, fase 3 sekitar 40–60
-hari-orang, ditambah lisensi SIEM/DLP dan biaya PAM. Manfaat utamanya menurunkan biaya insiden berikutnya
-secara struktural.</p>
+<p class="small">Indikatif: fase 0–1 sekitar 25–40 hari-orang, fase 2 sekitar 60–90 hari-orang, fase 3 sekitar
+40–60 hari-orang, ditambah lisensi SIEM/DLP dan biaya PAM. Manfaat utamanya menurunkan biaya insiden
+berikutnya secara struktural.</p>
 </section>
 
-<section id="s9"><h2>9. Validasi Ulang (Purple Team)</h2><div class="rule"></div>
-<p>Setiap fase ditutup dengan uji jalur serangan yang sama, untuk membuktikan kontrol bekerja.</p>
-<div class="tblwrap"><table class=""><thead><tr><th>Uji</th><th>Kriteria lulus</th></tr></thead><tbody><tr><td>RPC eksekusi</td><td>Perintah di luar whitelist ditolak; burst memicu alert</td></tr><tr><td>Forging JWT</td><td>Token tanpa baris log ditolak; token kedaluwarsa 15 menit</td></tr><tr><td>Cracking hash</td><td>Tidak ada hash HMAC; Argon2id terverifikasi</td></tr><tr><td>Akses bucket</td><td>Tanpa presigned URL = 403</td></tr><tr><td>Egress pod</td><td>Tujuan di luar allowlist gagal</td></tr><tr><td>Metadata</td><td>Atribut sensitif tidak terbaca / token berumur pendek</td></tr><tr><td>CSR</td><td>Penerbitan tercatat dan memicu alert bila di luar kontroler</td></tr></tbody></table></div>
+<section id="s9" class="sep-page">
+<p class="kick">Bab 09 &middot; Pembuktian</p>
+<h1><span class="secno">09</span>Validasi Ulang (Purple Team)</h1>
+<div class="rule"></div>
+<p class="lead">Setiap fase ditutup dengan uji jalur serangan yang sama, untuk membuktikan kontrol bekerja —
+bukan sekadar berasumsi.</p>
+<p class="caption"><span class="capno">Tabel 15.</span> Uji validasi per fase.</p><div class="tblwrap"><table><thead><tr><th>Uji</th><th>Kriteria lulus</th></tr></thead><tbody><tr><td>RPC eksekusi</td><td>Perintah di luar whitelist ditolak; burst memicu alert</td></tr><tr><td>Forging JWT</td><td>Token tanpa baris log ditolak; token kedaluwarsa 15 menit</td></tr><tr><td>Cracking hash</td><td>Tidak ada hash HMAC; Argon2id terverifikasi</td></tr><tr><td>Akses bucket</td><td>Tanpa presigned URL = 403</td></tr><tr><td>Egress pod</td><td>Tujuan di luar allowlist gagal</td></tr><tr><td>Metadata</td><td>Atribut sensitif tidak terbaca / token berumur pendek</td></tr><tr><td>CSR</td><td>Penerbitan tercatat dan memicu alert bila di luar kontroler</td></tr></tbody></table></div>
 <div class="box ok"><b>Kriteria keluar</b>Program tuntas bila seluruh uji lulus, metrik mencapai target, dan
 tidak ada temuan kritis terbuka. Lanjutkan uji regresi tiap kuartal.</div>
 </section>
 
-<section id="apA"><h2>Lampiran A — Inventaris Permukaan Uji</h2><div class="rule"></div>
-<div class="tblwrap"><table class=""><thead><tr><th>Aset</th><th>Alamat</th><th>Peran</th><th>Status</th></tr></thead><tbody><tr><td>oss.go.id (apex)</td><td>35.219.12.24</td><td>LB GCP, origin PostgREST</td><td>terbuka</td></tr><tr><td>supabase-kong.ossgo.id</td><td>35.219.12.24</td><td>Kong + PostgREST</td><td>RCE via RPC</td></tr><tr><td>s3.oss.go.id</td><td>-</td><td>S3/MinIO</td><td>bucket anonim</td></tr><tr><td>gw.oss.go.id</td><td>-</td><td>Gateway CMS</td><td>admin diforgery</td></tr><tr><td>cms-service</td><td>10.120.0.80:8080</td><td>API CMS</td><td>admin penuh</td></tr><tr><td>Kong / eGate</td><td>10.120.0.18</td><td>Gateway internal</td><td>CVE-2026-92441</td></tr><tr><td>Rancher</td><td>10.120.0.6</td><td>Orkestrasi</td><td>login terbuka</td></tr><tr><td>Kubernetes API</td><td>10.120.0.9:443</td><td>Kontrol klaster</td><td>token/cert metadata</td></tr><tr><td>Kubelet</td><td>9 node :10250</td><td>Runtime node</td><td>butuh cert node</td></tr><tr><td>Aiven PostgreSQL</td><td>10.120.20.45:28649</td><td>DB master portal</td><td>login aplikasi</td></tr><tr><td>Elastic Cloud</td><td>-</td><td>Log &amp; observability</td><td>diambil alih</td></tr><tr><td>MongoDB Atlas</td><td>-</td><td>DB CMS</td><td>dump user</td></tr><tr><td>VPS JDIH</td><td>34.101.228.122</td><td>Aplikasi JDIH</td><td>recon</td></tr></tbody></table></div>
-</section>
-<section id="apB"><h2>Lampiran B — Kredensial dan Rahasia Terdampak</h2><div class="rule"></div>
-<p>Semua nilai di bawah harus dianggap bocor dan diputar pada fase 0.</p>
-<div class="tblwrap"><table class=""><thead><tr><th>Sistem</th><th>Identitas / kunci</th><th>Catatan</th></tr></thead><tbody><tr><td>PostgreSQL prod</td><td>TDB_OA1118</td><td>superuser, 4 node, root OS</td></tr><tr><td>Supabase</td><td>supabase_admin / example123456</td><td>default, tidak dirotasi</td></tr><tr><td>Aiven portal</td><td>oss_portal_app / uS4T7X_03piGijt</td><td>akses publik dari pod</td></tr><tr><td>CMS JWT</td><td>MWAi1ZHLakTcAGMCnmO38g6NE0zGPeSp</td><td>HS256, forging</td></tr><tr><td>CMS hash key</td><td>SECRET_KEY</td><td>HMAC-SHA512 password</td></tr><tr><td>Elastic</td><td>API key rt-persist</td><td>persistensi penyerang</td></tr><tr><td>Akun admin ter-crack</td><td>usamahwd@bkpm.go.id / Pass1234</td><td>pola lemah</td></tr><tr><td>Akun persistensi</td><td>rt.ops2@bkpm.go.id / Rt!Known2026x</td><td>Administrator</td></tr><tr><td>GCP project</td><td>lucid-burner-434506-j4 / 417276173137</td><td>metadata &amp; bucket</td></tr><tr><td>Kube-proxy token</td><td>di atribut metadata</td><td>auth API</td></tr><tr><td>TPM AK</td><td>kunci privat di metadata</td><td>attestation bypass</td></tr></tbody></table></div>
-</section>
-<section id="apC"><h2>Lampiran C — Pemetaan MITRE ATT&amp;CK</h2><div class="rule"></div>
-<div class="tblwrap"><table class=""><thead><tr><th>Taktik</th><th>Teknik</th><th>Bukti</th></tr></thead><tbody><tr><td>Reconnaissance</td><td>T1595 Active Scanning</td><td>enumerasi host &amp; port</td></tr><tr><td>Reconnaissance</td><td>T1592 Gather Host Info</td><td>banner, halaman status</td></tr><tr><td>Initial Access</td><td>T1190 Exploit Public-Facing App</td><td>RPC eksekusi</td></tr><tr><td>Execution</td><td>T1059.004 Unix Shell</td><td>perintah di pod</td></tr><tr><td>Persistence</td><td>T1098 Account Manipulation</td><td>akun &amp; API key baru</td></tr><tr><td>Privilege Escalation</td><td>T1068 Exploit for PrivEsc</td><td>PWNKIT ke root</td></tr><tr><td>Credential Access</td><td>T1552 Unsecured Credentials</td><td>metadata, env, log</td></tr><tr><td>Credential Access</td><td>T1110.002 Password Cracking</td><td>hash offline</td></tr><tr><td>Discovery</td><td>T1613 Container/Resource Discovery</td><td>node, pod, RBAC</td></tr><tr><td>Lateral Movement</td><td>T1210 Exploit Remote Services</td><td>VPC internal</td></tr><tr><td>Collection</td><td>T1530 Data from Cloud Storage</td><td>bucket publik</td></tr><tr><td>Collection</td><td>T1039 Data from Network Share</td><td>NFS/arsip</td></tr><tr><td>Exfiltration</td><td>T1041 Exfil over C2 Channel</td><td>stream /dev/tcp</td></tr><tr><td>Defense Evasion</td><td>T1078 Valid Accounts</td><td>token &amp; JWT forged</td></tr></tbody></table></div>
-</section>
-<section id="apD"><h2>Lampiran D — Indeks Bukti</h2><div class="rule"></div>
-<p>Artefak disimpan pada stasiun kerja red team dan dapat diserahkan sesuai permintaan.</p>
-<div class="tblwrap"><table class=""><thead><tr><th>Kode</th><th>Artefak</th><th>Keterangan</th></tr></thead><tbody><tr><td>E-01</td><td>Transkrip eksekusi RPC</td><td>perintah, keluaran, uid</td></tr><tr><td>E-02</td><td>Dump atribut metadata</td><td>kube-env, kubeconfig, TPM</td></tr><tr><td>E-03</td><td>Daftar CSR &amp; objek node</td><td>9 node, status</td></tr><tr><td>E-04</td><td>Dump user CMS &amp; hash</td><td>112 dokumen, role</td></tr><tr><td>E-05</td><td>Dump user Supabase</td><td>2.905 akun</td></tr><tr><td>E-06</td><td>Export Elastic</td><td>13.204 log, 28 indeks</td></tr><tr><td>E-07</td><td>Listing bucket</td><td>192.767 objek</td></tr><tr><td>E-08</td><td>Arsip unggahan</td><td>2,7 GB, 6.296 berkas</td></tr><tr><td>E-09</td><td>Skema &amp; sampel Aiven</td><td>135 tabel</td></tr><tr><td>E-10</td><td>Swagger CMS</td><td>324 endpoint</td></tr></tbody></table></div>
-</section>
-<section id="apE"><h2>Lampiran E — Glosarium</h2><div class="rule"></div>
-<div class="tblwrap"><table class=""><thead><tr><th>Istilah</th><th>Arti</th></tr></thead><tbody><tr><td>PostgREST</td><td>Lapisan REST otomatis di atas PostgreSQL</td></tr><tr><td>RPC</td><td>Pemanggilan fungsi SQL lewat endpoint</td></tr><tr><td>JWT</td><td>Token bertanda tangan untuk sesi</td></tr><tr><td>TPM / AK</td><td>Modul platform tepercaya / attestation key</td></tr><tr><td>CSR</td><td>Permintaan sertifikat klien</td></tr><tr><td>CMEK / UBLA</td><td>Kunci enkripsi pelanggan / akses seragam bucket</td></tr><tr><td>MTTD / MTTR</td><td>Waktu rata-rata mendeteksi / memulihkan</td></tr></tbody></table></div>
-</section>
-<section id="apF"><h2>Lampiran F — Checklist 72 Jam</h2><div class="rule"></div>
-<p>Centang langsung di halaman ini; status tersimpan di peramban. Gunakan sebagai daftar periksa harian.</p>
+<section id="apA" class="sep-page"><p class="kick">Lampiran A</p>
+<h1>Inventaris Permukaan Uji</h1><div class="rule"></div>
+<p class="small">Daftar aset yang disentuh beserta status akhir. Alamat internal dicantumkan karena laporan
+bersifat rahasia dan dipakai untuk perbaikan.</p>
+<p class="caption"><span class="capno">Tabel 16.</span> B-0 &middot; Inventaris permukaan.</p><div class="tblwrap"><table><thead><tr><th>Aset</th><th>Alamat</th><th>Peran</th><th>Status</th></tr></thead><tbody><tr><td>oss.go.id (apex)</td><td>35.219.12.24</td><td>LB GCP, origin PostgREST</td><td>terbuka</td></tr><tr><td>supabase-kong.ossgo.id</td><td>35.219.12.24</td><td>Kong + PostgREST</td><td>RCE via RPC</td></tr><tr><td>s3.oss.go.id</td><td>&mdash;</td><td>S3/MinIO</td><td>bucket anonim</td></tr><tr><td>gw.oss.go.id</td><td>&mdash;</td><td>Gateway CMS</td><td>admin diforgery</td></tr><tr><td>cms-service</td><td>10.120.0.80:8080</td><td>API CMS</td><td>admin penuh</td></tr><tr><td>Kong / eGate</td><td>10.120.0.18</td><td>Gateway internal</td><td>CVE-2026-92441</td></tr><tr><td>Rancher</td><td>10.120.0.6</td><td>Orkestrasi</td><td>login terbuka</td></tr><tr><td>Kubernetes API</td><td>10.120.0.9:443</td><td>Kontrol klaster</td><td>token/cert metadata</td></tr><tr><td>Kubelet</td><td>9 node :10250</td><td>Runtime node</td><td>butuh cert node</td></tr><tr><td>Aiven PostgreSQL</td><td>10.120.20.45:28649</td><td>DB master portal</td><td>login aplikasi</td></tr><tr><td>Elastic Cloud</td><td>&mdash;</td><td>Log &amp; observability</td><td>diambil alih</td></tr><tr><td>MongoDB Atlas</td><td>&mdash;</td><td>DB CMS</td><td>dump user</td></tr><tr><td>VPS JDIH</td><td>34.101.228.122</td><td>Aplikasi JDIH</td><td>recon</td></tr></tbody></table></div></section>
+<section id="apB" class="sep-page"><p class="kick">Lampiran B</p>
+<h1>Kredensial dan Rahasia Terdampak</h1><div class="rule"></div>
+<p class="small">Semua nilai di bawah harus dianggap bocor dan diputar pada fase 0.</p>
+<p class="caption"><span class="capno">Tabel 17.</span> B-1 &middot; Kredensial dan rahasia terdampak.</p><div class="tblwrap"><table><thead><tr><th>Sistem</th><th>Identitas / kunci</th><th>Catatan</th></tr></thead><tbody><tr><td>PostgreSQL prod</td><td><span class='code'>TDB_OA1118</span></td><td>superuser, 4 node, root OS</td></tr><tr><td>Supabase</td><td><span class='code'>supabase_admin / example123456</span></td><td>default, tidak dirotasi</td></tr><tr><td>Aiven portal</td><td><span class='code'>oss_portal_app / uS4T7X_03piGijt</span></td><td>akses publik dari pod</td></tr><tr><td>CMS JWT</td><td><span class='code'>MWAi1ZHLakTcAGMCnmO38g6NE0zGPeSp</span></td><td>HS256, forging</td></tr><tr><td>CMS hash key</td><td><span class='code'>SECRET_KEY</span></td><td>HMAC-SHA512 password</td></tr><tr><td>Elastic</td><td><span class='code'>API key rt-persist</span></td><td>persistensi penyerang</td></tr><tr><td>Akun admin ter-crack</td><td><span class='code'>usamahwd@bkpm.go.id / Pass1234</span></td><td>pola lemah</td></tr><tr><td>Akun persistensi</td><td><span class='code'>rt.ops2@bkpm.go.id / Rt!Known2026x</span></td><td>Administrator</td></tr><tr><td>GCP project</td><td><span class='code'>lucid-burner-434506-j4 / 417276173137</span></td><td>metadata &amp; bucket</td></tr><tr><td>Kube-proxy token</td><td><span class='code'>di atribut metadata</span></td><td>auth API</td></tr><tr><td>TPM AK</td><td><span class='code'>kunci privat di metadata</span></td><td>attestation bypass</td></tr></tbody></table></div></section>
+<section id="apC" class="sep-page"><p class="kick">Lampiran C</p>
+<h1>Pemetaan MITRE ATT&amp;CK</h1><div class="rule"></div>
+<p class="caption"><span class="capno">Tabel 18.</span> C-1 &middot; Pemetaan taktik dan teknik.</p><div class="tblwrap"><table><thead><tr><th>Taktik</th><th>Teknik</th><th>Bukti</th></tr></thead><tbody><tr><td>Reconnaissance</td><td>T1595 Active Scanning</td><td>enumerasi host &amp; port</td></tr><tr><td>Reconnaissance</td><td>T1592 Gather Host Info</td><td>banner, halaman status</td></tr><tr><td>Initial Access</td><td>T1190 Exploit Public-Facing App</td><td>RPC eksekusi</td></tr><tr><td>Execution</td><td>T1059.004 Unix Shell</td><td>perintah di pod</td></tr><tr><td>Persistence</td><td>T1098 Account Manipulation</td><td>akun &amp; API key baru</td></tr><tr><td>Privilege Escalation</td><td>T1068 Exploit for PrivEsc</td><td>PWNKIT ke root</td></tr><tr><td>Credential Access</td><td>T1552 Unsecured Credentials</td><td>metadata, env, log</td></tr><tr><td>Credential Access</td><td>T1110.002 Password Cracking</td><td>hash offline</td></tr><tr><td>Discovery</td><td>T1613 Container/Resource Discovery</td><td>node, pod, RBAC</td></tr><tr><td>Lateral Movement</td><td>T1210 Exploit Remote Services</td><td>VPC internal</td></tr><tr><td>Collection</td><td>T1530 Data from Cloud Storage</td><td>bucket publik</td></tr><tr><td>Collection</td><td>T1039 Data from Network Share</td><td>NFS/arsip</td></tr><tr><td>Exfiltration</td><td>T1041 Exfil over C2 Channel</td><td>stream /dev/tcp</td></tr><tr><td>Defense Evasion</td><td>T1078 Valid Accounts</td><td>token &amp; JWT forged</td></tr></tbody></table></div></section>
+<section id="apD" class="sep-page"><p class="kick">Lampiran D</p>
+<h1>Indeks Bukti</h1><div class="rule"></div>
+<p class="small">Artefak disimpan pada stasiun kerja red team dan dapat diserahkan sesuai permintaan.</p>
+<p class="caption"><span class="capno">Tabel 19.</span> D-1 &middot; Indeks bukti.</p><div class="tblwrap"><table><thead><tr><th>Kode</th><th>Artefak</th><th>Keterangan</th></tr></thead><tbody><tr><td>E-01</td><td>Transkrip eksekusi RPC</td><td>perintah, keluaran, uid</td></tr><tr><td>E-02</td><td>Dump atribut metadata</td><td>kube-env, kubeconfig, TPM</td></tr><tr><td>E-03</td><td>Daftar CSR &amp; objek node</td><td>9 node, status</td></tr><tr><td>E-04</td><td>Dump user CMS &amp; hash</td><td>112 dokumen, role</td></tr><tr><td>E-05</td><td>Dump user Supabase</td><td>2.905 akun</td></tr><tr><td>E-06</td><td>Export Elastic</td><td>13.204 log, 28 indeks</td></tr><tr><td>E-07</td><td>Listing bucket</td><td>192.767 objek</td></tr><tr><td>E-08</td><td>Arsip unggahan</td><td>2,7 GB, 6.296 berkas</td></tr><tr><td>E-09</td><td>Skema &amp; sampel Aiven</td><td>135 tabel</td></tr><tr><td>E-10</td><td>Swagger CMS</td><td>324 endpoint</td></tr></tbody></table></div></section>
+<section id="apE" class="sep-page"><p class="kick">Lampiran E</p>
+<h1>Glosarium</h1><div class="rule"></div>
+<p class="caption"><span class="capno">Tabel 20.</span> E-1 &middot; Daftar istilah.</p><div class="tblwrap"><table><thead><tr><th>Istilah</th><th>Arti</th></tr></thead><tbody><tr><td>PostgREST</td><td>Lapisan REST otomatis di atas PostgreSQL</td></tr><tr><td>RPC</td><td>Pemanggilan fungsi SQL lewat endpoint</td></tr><tr><td>JWT</td><td>Token bertanda tangan untuk sesi</td></tr><tr><td>TPM / AK</td><td>Modul platform tepercaya / attestation key</td></tr><tr><td>CSR</td><td>Permintaan sertifikat klien</td></tr><tr><td>CMEK / UBLA</td><td>Kunci enkripsi pelanggan / akses seragam bucket</td></tr><tr><td>MTTD / MTTR</td><td>Waktu rata-rata mendeteksi / memulihkan</td></tr></tbody></table></div></section>
+<section id="apF" class="sep-page"><p class="kick">Lampiran F</p>
+<h1>Checklist 72 Jam</h1><div class="rule"></div>
+<p class="small">Centang langsung di halaman ini; status tersimpan di peramban. Gunakan sebagai daftar
+periksa harian selama fase darurat.</p>
 <div class="chk"><label><input type="checkbox" data-k="c0"><span>Putar JWT secret CMS dan SECRET_KEY; invalidasi seluruh sesi aktif.</span></label><label><input type="checkbox" data-k="c1"><span>Putar kredensial superuser DB dan supabase_admin; batasi sumber login.</span></label><label><input type="checkbox" data-k="c2"><span>Putar kredensial Aiven dan API key Elastic; hapus API key asing.</span></label><label><input type="checkbox" data-k="c3"><span>Privatkan bucket cloud-storage-oss; aktifkan Block Public Access.</span></label><label><input type="checkbox" data-k="c4"><span>Nonaktifkan/whitelist RPC exec_cmd; batasi perintah.</span></label><label><input type="checkbox" data-k="c5"><span>Sembunyikan Swagger dan endpoint debug dari publik.</span></label><label><input type="checkbox" data-k="c6"><span>Wajibkan MFA untuk seluruh akun istimewa; reset password admin.</span></label><label><input type="checkbox" data-k="c7"><span>Simpan snapshot disk pod, dump log 7 hari, ekspor audit terpisah.</span></label><label><input type="checkbox" data-k="c8"><span>Audit akun, role, menu, dan token baru 14 hari terakhir.</span></label><label><input type="checkbox" data-k="c9"><span>Cek egress keluar 48 jam terakhir untuk indikasi exfiltrasi.</span></label><label><input type="checkbox" data-k="c10"><span>Aktifkan alert dasar: burst RPC, login gagal, CSR non-kontroler.</span></label><label><input type="checkbox" data-k="c11"><span>Susun komunikasi pemangku kepentingan dan catat kronologi insiden.</span></label></div>
 <div class="box"><b>Penutup</b>Ekosistem ini dapat dipertahankan dengan biaya wajar bila identitas, rahasia, dan
 segmentasi dibenahi lebih dulu. Uji ulang dengan jalur yang sama untuk membuktikan perbaikan bekerja.</div>
@@ -377,42 +580,35 @@ segmentasi dibenahi lebih dulu. Uji ulang dengan jalur yang sama untuk membuktik
 <div><b>Disetujui oleh</b>Pemilik Layanan OSS</div></div>
 </section>
 
-<footer><p><b>RAHASIA</b> · Dokumen v1.0 · 3 Desember 2026 · Distribusi terbatas. Memuat kredensial; jangan
-diteruskan ke kanal publik tanpa persetujuan pemilik sistem.</p></footer>
+<footer><p><b>RAHASIA</b> &middot; Dokumen v1.0 &middot; 3 Desember 2026 &middot; No. 007/RT/2026 &middot; Distribusi
+terbatas. Memuat kredensial; jangan diteruskan ke kanal publik tanpa persetujuan pemilik sistem.</p></footer>
 </main></div>
-<button class="totop" id="totop" aria-label="Ke atas">↑</button>
+<button class="totop" id="totop" aria-label="Ke atas">&#8593;</button>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const prog=$('#prog'),top=$('#totop');
-addEventListener('scroll',()=>{
-  const h=document.documentElement;
-  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
-  prog.style.width=(p*100)+'%';
-  top.classList.toggle('show',h.scrollTop>600);
-},{passive:true});
+addEventListener('scroll',()=>{const h=document.documentElement;
+  prog.style.width=((h.scrollTop/(h.scrollHeight-h.clientHeight||1))*100)+'%';
+  top.classList.toggle('show',h.scrollTop>700);},{passive:true});
 top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-$('#print').onclick=()=>{$$('details.f').forEach(d=>d.open=true);print()};
-$('#theme').onclick=()=>{
-  const d=document.documentElement, n=d.dataset.theme==='dark'?'light':'dark';
-  d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}
-};
+$('#print').onclick=()=>{$$('details.f').forEach(d=>d.open=true);setTimeout(()=>print(),60)};
+addEventListener('beforeprint',()=>{$$('details.f').forEach(d=>d.open=true)});
+$('#theme').onclick=()=>{const d=document.documentElement,n=d.dataset.theme==='dark'?'light':'dark';
+  d.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
 try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 $('#hamb').onclick=()=>$('#toc').classList.toggle('open');
 $$('#toc a').forEach(a=>a.onclick=()=>$('#toc').classList.remove('open'));
 let ex=false;
-$('#expand').onclick=e=>{ex=!ex;$$('details.f').forEach(d=>d.open=ex);e.target.textContent=ex?'Tutup semua':'Buka semua'};
+$('#expand').onclick=e=>{ex=!ex;$$('details.f').forEach(d=>d.open=ex);
+  e.target.textContent=ex?'Tutup semua':'Buka semua'};
 const links=new Map($$('#toc a').map(a=>[a.getAttribute('href').slice(1),a]));
-const io=new IntersectionObserver(es=>{
-  es.forEach(en=>{if(en.isIntersecting){
-    links.forEach(a=>a.classList.remove('on'));
-    const a=links.get(en.target.id); if(a){a.classList.add('on');}
-  }});
-},{rootMargin:'-72px 0px -70% 0px'});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
+  links.forEach(a=>a.classList.remove('on'));
+  const a=links.get(en.target.id);if(a){a.classList.add('on');
+    a.scrollIntoView({block:'nearest'})}}})},{rootMargin:'-72px 0px -70% 0px'});
 $$('section[id]').forEach(s=>io.observe(s));
-$$('.chk input').forEach(c=>{
-  const k='oss-chk-'+c.dataset.k;
+$$('.chk input').forEach(c=>{const k='oss-chk2-'+c.dataset.k;
   try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
-  c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}};
-});
+  c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}});
 </script>
 </body></html>
