@@ -74,12 +74,9 @@ main{min-width:0;padding-top:30px;max-width:928px}
 .kick{font:800 9.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--crit)}
 .chap{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:start;gap:18px;margin:14px 0 2px}
 .chapno{font:700 58px/0.9 var(--serif);color:var(--navy);letter-spacing:-.03em;user-select:none;opacity:.9}
-h1{font:700 clamp(29px,3.4vw,38px)/1.14 var(--serif);letter-spacing:-.015em;margin:4px 0 12px;color:var(--navy);text-wrap:balance}
-[data-theme="dark"] h1{color:#dfe7f0}
-h2{font:700 18.5px/1.32 var(--sans);letter-spacing:-.01em;margin:28px 0 8px;color:var(--navy);text-wrap:balance}
-[data-theme="dark"] h2{color:#cfe0f2}
-h3{font:700 15px/1.4 var(--sans);margin:22px 0 6px;color:var(--navy)}
-[data-theme="dark"] h3{color:#cfe0f2}
+h1{font:700 clamp(29px,3.4vw,38px)/1.14 var(--serif);letter-spacing:-.015em;margin:4px 0 12px;color:var(--ink);text-wrap:balance}
+h2{font:700 18.5px/1.32 var(--sans);letter-spacing:-.01em;margin:28px 0 8px;color:var(--ink);text-wrap:balance}
+h3{font:700 15px/1.4 var(--sans);margin:22px 0 6px;color:var(--ink)}
 h4{font:700 13.5px/1.45 var(--sans);margin:14px 0 4px;color:var(--navy2)}
 [data-theme="dark"] h4{color:#9db0c8}
 p{margin:0 0 10px;orphans:3;widows:3}
@@ -91,19 +88,22 @@ section{scroll-margin-top:64px;padding-top:24px}
 .caption{font:800 9px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px}
 .caption .capno{color:var(--crit)}
 /* ---------- sampul ---------- */
-.cover{background:linear-gradient(150deg,#0b2545 0%,#0e2d54 50%,#143a63 100%);color:#fff;padding:54px 56px 38px;position:relative;overflow:hidden;border:1px solid var(--navy);border-radius:14px;box-shadow:var(--shadow)}
-.cover .grid{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.045) 79px 80px),repeating-linear-gradient(0deg,transparent 0 79px,rgba(255,255,255,.045) 79px 80px)}
-.cover:after{content:"";position:absolute;right:-120px;bottom:-160px;width:480px;height:480px;background:radial-gradient(circle,rgba(193,18,31,.5),transparent 62%)}
+.cover{background:var(--card);color:var(--ink);position:relative;border:1px solid var(--navy);border-top:5px solid var(--navy);padding:40px 52px 0;box-shadow:var(--shadow);overflow:hidden}
+.cover .grid{position:absolute;inset:12px;border:1px solid var(--rule);pointer-events:none}
+.cover:after{display:none}
 .cover>*{position:relative;z-index:1}
-.cover .doc{font:800 9.5px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#8fb3d9}
-.cover h1{color:#fff;font-size:clamp(33px,4.4vw,50px);line-height:1.09;margin:24px 0 14px;max-width:17ch}
-.cover .sub{font:400 16.5px/1.65 var(--serif);color:#c9d6e5;max-width:58ch}
-.cover .meta{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.22);padding-top:16px;max-width:860px}
-.cover .meta div{padding-right:16px;border-left:1px solid rgba(255,255,255,.2);padding-left:14px}
+.cover .coverid{position:absolute;top:20px;right:28px;text-align:right;font:600 10px/1.9 var(--mono);letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.cover .doc{font:800 9.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.cover h1{color:var(--navy);font-size:clamp(32px,4vw,47px);line-height:1.12;margin:20px 0 16px;max-width:20ch}
+.cover h1::after{content:"";display:block;width:64px;height:3px;background:var(--crit);margin-top:18px}
+.cover .sub{font:400 16.5px/1.68 var(--serif);color:var(--muted);max-width:62ch}
+.cover .meta{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:14px 0;max-width:880px}
+.cover .meta div{padding-right:16px;border-left:1px solid var(--rule);padding-left:14px}
 .cover .meta div:first-child{border-left:0;padding-left:0}
-.cover .meta b{display:block;font:800 8.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8fb3d9;margin-bottom:4px}
-.cover .meta span{font:13px/1.5 var(--sans);color:#e8eef6}
-.cover .classbar{margin-top:32px;display:flex;align-items:center;gap:14px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font:11px/1.5 var(--sans);letter-spacing:.06em;color:#b9c7d8}
+.cover .meta b{display:block;font:800 8.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.cover .meta span{font:13px/1.5 var(--sans);color:var(--ink)}
+[data-theme="dark"] .cover h1{color:#dfe7f0}
+.cover .classbar{margin:34px -52px 0;background:var(--navy);color:#fff;display:flex;align-items:center;gap:16px;padding:15px 52px;font:11px/1.6 var(--sans);letter-spacing:.08em}
 .classchip{display:inline-block;background:var(--crit);color:#fff;font:800 10px/1 var(--sans);letter-spacing:.18em;padding:8px 12px;text-transform:uppercase}
 /* ---------- lembar ---------- */
 .sheet{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:26px 30px;margin:0 0 18px;box-shadow:var(--shadow)}
@@ -129,9 +129,9 @@ section{scroll-margin-top:64px;padding-top:24px}
 .kpi b small{font:600 14px var(--sans);color:var(--faint)}
 .kpi span{display:block;font:800 9px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:7px}
 .box{border:1px solid var(--rule);border-left:3px solid var(--navy);background:var(--card);border-radius:0 8px 8px 0;padding:13px 16px;margin:14px 0;font-size:13.6px;box-shadow:var(--shadow)}
-.box.crit{border-left-color:var(--crit);background:linear-gradient(90deg,rgba(193,18,31,.05),transparent 40%)}
-.box.warn{border-left-color:var(--med);background:linear-gradient(90deg,rgba(154,106,0,.06),transparent 40%)}
-.box.ok{border-left-color:var(--ok);background:linear-gradient(90deg,rgba(27,107,58,.05),transparent 40%)}
+.box.crit{border-left-color:var(--crit);background:rgba(193,18,31,.05)}
+.box.warn{border-left-color:var(--med);background:rgba(154,106,0,.06)}
+.box.ok{border-left-color:var(--ok);background:rgba(27,107,58,.05)}
 .box b:first-child{display:block;margin-bottom:3px;font-size:13px}
 .box .btag{display:inline-block;font:800 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--crit);margin-right:10px}
 /* tabel */
@@ -319,7 +319,8 @@ figure{margin:10px 0 22px}
 <section id="fm" style="padding-top:0">
 <div class="cover">
   <div class="grid"></div>
-  <div class="doc">Security Assessment Report &middot; No. 007/RT/2026</div>
+  <div class="coverid">No. 007/RT/2026<br>RAHASIA &middot; Restricted<br>3 December 2026</div>
+  <div class="doc">Indonesia Investment Coordinating Board &middot; Security Assessment Report</div>
   <h1>Red Team Assessment &amp; Uji Penetrasi Ekosistem OSS RBA / BKPM</h1>
   <p class="sub">Offensive security assessment of the production estate — applications, data, and cloud layer —
   with a defense strategy (blue team) and an actionable remediation roadmap.</p>
