@@ -251,7 +251,13 @@ figure{margin:12px 0 26px}
 }
 /* cetak */
 @media print{
-  @page{size:A4;margin:18mm 16mm 16mm}
+  @page{
+    size:A4;margin:24mm 16mm 20mm;
+    @top-left{content:"RAHASIA, Red Team Assessment OSS RBA / BKPM";font:500 7.5pt var(--sans);color:#666;white-space:nowrap}
+    @top-right{content:"v1.0, 3 Dec 2026, No. 007/RT/2026";font:500 7.5pt var(--sans);color:#666;white-space:nowrap}
+    @bottom-left{content:"Dokumen RAHASIA, distribusi terbatas, Badan Koordinasi Penanaman Modal";font:500 7.5pt var(--sans);color:#888;white-space:nowrap}
+    @bottom-right{content:"Hal " counter(page) " dari " counter(pages);font:500 7.5pt var(--sans);color:#888;white-space:nowrap}
+  }
   html{scroll-behavior:auto}
   body{background:#fff;font:10.2pt/1.72 var(--sans);color:#111}
   .top,nav.toc,.totop,.hamb,.progress,.docbar,.razia,.noprint,.filters,.pn{display:none!important}
@@ -339,7 +345,7 @@ figure{margin:12px 0 26px}
   .phase{border-top:1pt solid #111}
   .fgrp{display:none}
   a{color:#111;text-decoration:none}
-  .ph{display:block;position:fixed;top:0;left:0;right:0;font:7.5pt var(--sans);color:#666;border-bottom:.5pt solid #c8ced6;padding:4mm 16mm;background:#fff;z-index:5}
+  .ph{display:none}
   .pf{display:none}
   .pf .r{float:right}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
