@@ -251,24 +251,24 @@ figure{margin:12px 0 26px}
 }
 /* cetak */
 @media print{
-  @page{size:A4;margin:15mm 13mm 15mm}
+  @page{size:A4;margin:18mm 16mm 16mm}
   html{scroll-behavior:auto}
-  body{background:#fff;font:10.2pt/1.58 var(--sans);color:#111}
+  body{background:#fff;font:10.2pt/1.72 var(--sans);color:#111}
   .top,nav.toc,.totop,.hamb,.progress,.docbar,.razia,.noprint,.filters,.pn{display:none!important}
   .wrap{display:block;max-width:none;padding:0}
   main{padding-top:0;max-width:none}
-  section{padding-top:10pt}
+  section{padding-top:16pt}
   .sep-page{break-before:page;page-break-before:always}
-  h1{font:600 21pt/1.18 var(--serif);color:#111;break-after:avoid}
-  h2{font:600 13pt/1.3 var(--sans);color:#111;margin:16pt 0 6pt;break-after:avoid}
-  h3{font:600 11pt/1.4 var(--sans);color:#111;break-after:avoid}
-  h4{font:600 10pt/1.4 var(--sans);break-after:avoid}
-  p{orphans:3;widows:3}
-  .lead{font:400 italic 11.5pt/1.6 var(--serif);color:#444}
+  h1{font:600 21pt/1.2 var(--serif);color:#111;margin:6pt 0 14pt;break-after:avoid}
+  h2{font:600 13pt/1.35 var(--sans);color:#111;margin:20pt 0 8pt;break-after:avoid}
+  h3{font:600 11pt/1.45 var(--sans);color:#111;margin:14pt 0 6pt;break-after:avoid}
+  h4{font:600 10pt/1.45 var(--sans);margin:10pt 0 4pt;break-after:avoid}
+  p{orphans:3;widows:3;margin-bottom:7pt}
+  .lead{font:400 italic 12pt/1.7 var(--serif);color:#444;margin:8pt 0 16pt}
   .kick{font:600 8.5pt/1.4 var(--sans);color:#777}
   .chap{grid-template-columns:34pt minmax(0,1fr);gap:10pt;margin:6pt 0 0}
   .chapno{font:600 24pt/1 var(--serif);color:#999}
-  .rule{margin:8pt 0 12pt}
+  .rule{margin:10pt 0 16pt}
   /* sampul satu halaman */
   .cover{border:0;padding:6mm 0 0;max-width:none;min-height:252mm;display:flex;flex-direction:column;box-shadow:none;break-after:page;page-break-after:always}
   .cover .coverid{position:static;text-align:right;margin-bottom:18mm}
@@ -294,42 +294,42 @@ figure{margin:12px 0 26px}
 /* komponen */
   .card,.sheet,.kpi,.box,.chk,.tblwrap{box-shadow:none}
   .card,.sheet{border:0;padding:0}
-  .box{border-left:2pt solid #111;background:#f6f6f4;padding:8pt 10pt;margin:8pt 0}
+  .box{border-left:2pt solid #111;background:#f6f6f4;padding:10pt 12pt;margin:10pt 0}
   .box.crit{border-left-color:#c1121f;background:#fdf1f1}
   .box.warn{border-left-color:#9a6a00;background:#fbf6ea}
   .box.ok{border-left-color:#1b6b3a;background:#eff7f1}
-  .kpis{grid-template-columns:repeat(4,1fr);border-top:1pt solid #111;border-bottom:1pt solid #ddd;padding:8pt 0}
-  .kpi{border-right:1pt solid #ddd;padding:6pt 10pt}
+  .kpis{grid-template-columns:repeat(4,1fr);border-top:1pt solid #111;border-bottom:1pt solid #ddd;padding:12pt 0;margin:10pt 0}
+  .kpi{border-right:1pt solid #ddd;padding:8pt 12pt}
   .kpi:nth-child(4n){border-right:0;padding-right:0}
-  .kpi b{font-size:20pt}
+  .kpi b{font-size:20pt;margin-bottom:2pt}
   .kpi span{font-size:8pt}
   /* tabel */
-  .tblwrap{border:0;overflow:visible;margin:4pt 0 10pt}
-  table{font-size:8.6pt}
+  .tblwrap{border:0;overflow:visible;margin:6pt 0 14pt}
+  table{font-size:8.8pt}
   thead{display:table-header-group}
-  thead th{font:600 7.6pt/1.3 var(--sans);color:#555;border-bottom:1pt solid #111;padding:5pt 6pt 4pt 0}
-  tbody td{padding:5pt 6pt 5pt 0;border-bottom:.5pt solid #e3e3df}
+  thead th{font:600 7.8pt/1.4 var(--sans);color:#555;border-bottom:1pt solid #111;padding:6pt 8pt 5pt 0}
+  tbody td{padding:6pt 8pt 6pt 0;border-bottom:.5pt solid #e3e3df}
   tbody tr{break-inside:avoid}
   td .code{font-size:8pt}
   .sev{font-size:8pt;padding:2pt 5pt}
   /* temuan */
-  details.f{border:0;border-top:1pt solid #ccc;margin:0;break-inside:auto}
+  details.f{border:0;border-top:.75pt solid #ccc;margin:8pt 0 0;padding-top:4pt;break-inside:auto}
   details.f summary{display:none}
-  details.f .body{padding:6pt 0 8pt;border:0}
-  details.f dl{grid-template-columns:80pt 1fr;font-size:9.4pt}
-  details.f dt{font-size:7.6pt}
-  details.f .fix{padding:6pt 10pt;margin:6pt 0 0}
+  details.f .body{padding:8pt 0 12pt;border:0}
+  details.f dl{grid-template-columns:84pt 1fr;font-size:9.5pt;gap:5pt 14pt}
+  details.f dt{font-size:7.8pt;padding-top:3pt}
+  details.f .fix{padding:8pt 12pt;margin:8pt 0 0}
   details.f .src{font-size:9pt}
-  .grph{border-top:1pt solid #111;margin:14pt 0 2pt;padding-top:6pt}
+  .grph{border-top:1pt solid #111;margin:16pt 0 4pt;padding-top:8pt}
   .grph b{font-size:12pt}
   .fgrouped .fgrp{border-top:1pt solid #111;margin:12pt 0 2pt;padding-top:5pt}
   /* figur */
-  figure{break-inside:avoid;margin:8pt 0 12pt;page-break-inside:avoid}
+  figure{break-inside:avoid;margin:12pt 0 16pt;page-break-inside:avoid}
   .diagram-container{overflow:visible}
   .diagram-container svg{min-width:0;width:100%;height:auto}
-  .caption{font:600 8pt/1.4 var(--sans);margin:10pt 0 4pt}
+  .caption{font:600 8.5pt/1.5 var(--sans);margin:12pt 0 6pt}
   /* lain-lain */
-  .tocdots>div{border-bottom:.5pt dotted #bbb}
+  .tocdots>div{padding:7pt 0;border-bottom:.5pt dotted #bbb}
   .tocdots .fill{border-bottom:.5pt dotted #bbb}
   .chk{border:0}
   .chk label{border-bottom:.5pt solid #e3e3df;padding:6pt 4pt}
@@ -339,7 +339,7 @@ figure{margin:12px 0 26px}
   .phase{border-top:1pt solid #111}
   .fgrp{display:none}
   a{color:#111;text-decoration:none}
-  .ph{display:block;position:fixed;top:0;left:0;right:0;font:7.5pt var(--sans);color:#666;border-bottom:.5pt solid #c8ced6;padding:4mm 13mm;background:#fff;z-index:5}
+  .ph{display:block;position:fixed;top:0;left:0;right:0;font:7.5pt var(--sans);color:#666;border-bottom:.5pt solid #c8ced6;padding:4mm 16mm;background:#fff;z-index:5}
   .pf{display:none}
   .pf .r{float:right}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
