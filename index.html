@@ -251,7 +251,7 @@ figure{margin:12px 0 26px}
 }
 /* cetak */
 @media print{
-  @page{size:A4;margin:15mm 13mm 14mm}
+  @page{size:A4;margin:15mm 13mm 15mm}
   html{scroll-behavior:auto}
   body{background:#fff;font:10.2pt/1.58 var(--sans);color:#111}
   .top,nav.toc,.totop,.hamb,.progress,.docbar,.razia,.noprint,.filters,.pn{display:none!important}
@@ -275,7 +275,13 @@ figure{margin:12px 0 26px}
   .cover h1{font-size:30pt;line-height:1.12;margin:16pt 0 14pt}
   .cover h1::after{margin-top:14pt}
   .cover .sub{font-size:12pt;line-height:1.6}
-  .cover .meta{margin-top:auto;padding-bottom:6pt}
+  .cover .meta{margin-top:auto;padding-bottom:6pt;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:none}
+  .cover .meta div{border-left:1px solid var(--rule);padding-left:14pt;padding-right:14pt}
+  .cover .meta div:first-child{border-left:0;padding-left:0}
+  .docmeta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapno{display:block}
+  .sig{grid-template-columns:repeat(3,1fr)}
+  .kpi:nth-child(2n){border-right:1pt solid #ddd;padding-right:10pt}
   .cover .classbar{margin:10pt -13mm 0;padding:7mm 13mm;font-size:9pt}
   /* front matter */
 .sheet{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:28px 32px;margin:0 0 20px}
