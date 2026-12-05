@@ -365,6 +365,23 @@ figure{margin:12px 0 26px}
   --muted:#3f4247;--faint:#6f7378;--rule:#d9d9d3;--rule2:#e5e5df;--paper2:#e8e8e2;
   --high:#bf4008;--med:#8a5f00;--low:#37424f;--series1:#5d7150;--link:#1f4a94;
 }
+/* garis & isi diagram dipertegas (CSS menimpa presentation attribute) */
+.dbox svg [stroke-opacity=".08"]{stroke-opacity:0.2}
+.dbox svg [stroke-opacity="0.1"]{stroke-opacity:0.22}
+.dbox svg [stroke-opacity=".12"]{stroke-opacity:0.28}
+.dbox svg [stroke-opacity=".15"]{stroke-opacity:0.32}
+.dbox svg [stroke-opacity=".18"]{stroke-opacity:0.38}
+.dbox svg [stroke-opacity=".2"],.dbox svg [stroke-opacity="0.2"]{stroke-opacity:0.42}
+.dbox svg [stroke-opacity=".25"]{stroke-opacity:0.5}
+.dbox svg [stroke-opacity=".3"]{stroke-opacity:0.55}
+.dbox svg [stroke-opacity=".35"]{stroke-opacity:0.6}
+.dbox svg [stroke-opacity=".4"]{stroke-opacity:0.62}
+.dbox svg [stroke-opacity=".5"]{stroke-opacity:0.68}
+.dbox svg [stroke-opacity=".6"]{stroke-opacity:0.75}
+.dbox svg [fill-opacity=".02"]{fill-opacity:0.05}
+.dbox svg [fill-opacity=".05"]{fill-opacity:0.09}
+.dbox svg [fill-opacity=".18"]{fill-opacity:0.22}
+.dbox svg [fill-opacity=".2"]{fill-opacity:0.24}
 .slide{display:none;position:absolute;inset:0;background:var(--paper);overflow:hidden}
 .slide.on{display:block}
 .sh{position:absolute;top:0;left:0;right:0;height:108px;padding:26px 64px 0;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--ink)}
